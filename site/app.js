@@ -161,9 +161,5 @@ function initList() {
     setTimeout(() => (b.textContent = "Copy link"), 1600);
   });
 
-  // The static globe shows first; the live one loads once the page has settled.
-  const later = () => setTimeout(() => {
-    if (!still.matches) import(new URL("globe.js", base)).then((m) => m.start($("#globe"), $("#spin"))).catch(() => {});
-  }, 3500);
-  if (document.readyState === "complete") later(); else addEventListener("load", later);
+  $("#clear").addEventListener("click", () => { form.reset(); form.elements.q.focus(); });
 }

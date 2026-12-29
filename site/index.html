@@ -52,9 +52,8 @@
         <div><dt>No card needed</dt><dd>$nocard</dd></div>
       </dl>
     </div>
-    <figure class="globe" id="globe">
+    <figure class="globe">
       <img src="${root}globe.svg" alt="" width="400" height="400">
-      <button type="button" id="spin" hidden>Pause</button>
     </figure>
     <p class="more"><a href="${root}myths/">$mythcount student offers that don't hold up</a></p>
   </section>
@@ -107,7 +106,7 @@
 $entries
       </ol>
       <button type="button" id="next" hidden></button>
-      <p id="empty" hidden>No entries match. Try a shorter search or clear the filters. If you know one that fits, <a href="$suggest" data-suggest>suggest it</a>.</p>
+      <div id="empty" hidden><h3>No offers match</h3><p>Try a shorter search or fewer filters. If you know an offer that fits, send it in.</p><p class="empty-actions"><button type="button" id="clear">Clear filters</button><a class="btn" href="$suggest" data-suggest>Suggest an offer</a></p></div>
     </section>
   </div>
 

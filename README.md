@@ -519,4 +519,4 @@ If this list saved you some time, star the repo so other students can find it.
 
 ## Footnotes
 
-This page and the website are generated from [data/perks.json](data/perks.json), and the links are checked every week. The fonts in `site/fonts` keep their SIL Open Font License, and the globe uses [cobe](site/cobe-LICENSE.txt) under the MIT license. Product names belong to their owners. This list isn't affiliated with any of them.
+This page and the website are generated from [data/perks.json](data/perks.json), and the links are checked every week. The fonts in `site/fonts` keep their SIL Open Font License. Product names belong to their owners. This list isn't affiliated with any of them.
