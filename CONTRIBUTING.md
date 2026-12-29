@@ -39,10 +39,11 @@ Everything comes from `data/perks.json`. Don't edit the generated parts of the R
 ```sh
 python3 scripts/perks.py build
 python3 scripts/perks.py build --check
+python3 -m unittest discover -s tests
 python3 scripts/perks.py links
 ```
 
-The script needs only Python 3.
+The script and tests need only Python 3.10 or later. If you change the code, run `ruff check`, `ruff format` and `prettier --write site`.
 
 ## Work on the website
 

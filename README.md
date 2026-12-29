@@ -12,7 +12,7 @@
 
 <!-- summary:end -->
 
-Many student offers turn out to be US only, .edu only, or tied to a credit card. Every entry here was checked against the provider's own terms and is open to students outside the US and EU.
+Many student offers are US only, .edu only or tied to a credit card. Every entry here is checked against the provider's terms and open to students outside the US and EU.
 
 Quick filters: [free with no proof](https://mamun-abdu.github.io/student-perks-anywhere/?price=free&proof=none) · [no card](https://mamun-abdu.github.io/student-perks-anywhere/?card=no) · [included in the GitHub pack](https://mamun-abdu.github.io/student-perks-anywhere/?proof=github) · [easiest first](https://mamun-abdu.github.io/student-perks-anywhere/?sort=easy)
 
@@ -96,7 +96,7 @@ Ten picks that suit most students. Each links to its details on the website.
 
 ## Student offers that don't work the way people say
 
-Offers that are often recommended without their conditions. The claim is a paraphrase of how the offer tends to come across. The reality comes from the provider's own page. Checked in Dec 2026. [Read this on the website](https://mamun-abdu.github.io/student-perks-anywhere/myths/) or see all 34 under [Left out, and why](#left-out-and-why).
+The claim is a paraphrase. The reality comes from the provider's own page. Checked in Dec 2026. [Read this on the website](https://mamun-abdu.github.io/student-perks-anywhere/myths/) or see all 34 under [Left out, and why](#left-out-and-why).
 
 - **Google AI Pro free student year**<br>Claim: Any student can get a free year of Google AI Pro.<br>Reality: The free 12-month trial is US only. Other countries get a paid bundle, and every offer needs a payment method. [Source: support.google.com](https://support.google.com/googleone/answer/17422238?hl=en)
 - **DigitalOcean student credit**<br>Claim: The GitHub Student Developer Pack includes \$200 of DigitalOcean credit.<br>Reality: DigitalOcean left the GitHub pack. The \$200 credit ended on 31 July 2026. [Source: github.com](https://github.com/orgs/community/discussions/201240)
@@ -519,4 +519,4 @@ If this list saved you some time, star the repo so other students can find it.
 
 ## Footnotes
 
-This page and the website are generated from [data/perks.json](data/perks.json), and the links are checked every week. The fonts in `site/fonts` keep their SIL Open Font License. Product names belong to their owners. This list isn't affiliated with any of them.
+Generated from [data/perks.json](data/perks.json). Links are checked weekly. See the [changelog](CHANGELOG.md). The fonts in `site/fonts` keep their SIL Open Font License. Product names belong to their owners. This list isn't affiliated with any of them.

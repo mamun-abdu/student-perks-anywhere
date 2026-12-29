@@ -46,10 +46,7 @@ FIELDS = [
 UNSTATED = "Not stated"
 SHARE = ROOT / "docs" / "share"
 MYTHS = "Student offers that don't work the way people say"
-MYTH_INTRO = (
-    "Offers that are often recommended without their conditions. The claim is a paraphrase "
-    "of how the offer tends to come across. The reality comes from the provider's own page."
-)
+MYTH_INTRO = "The claim is a paraphrase. The reality comes from the provider's own page."
 TAGLINE = "Student perks that work outside the US"
 LEDE = (
     "Free tools, discounts, courses and fellowships. Each entry says who qualifies, "
