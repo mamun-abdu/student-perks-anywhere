@@ -1,0 +1,5 @@
+*
+!site/
+!site/*.js
+!site/*.css
+!.prettierrc.json
