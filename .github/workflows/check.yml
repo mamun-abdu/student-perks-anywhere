@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Lint
-        run: pipx run ruff@0.17.8 check && pipx run ruff@0.17.8 format --check
+        run: pip install ruff==0.17.8 && ruff check && ruff format --check
       - name: Tests
         run: python3 -m unittest discover -s tests
       - name: README matches data
