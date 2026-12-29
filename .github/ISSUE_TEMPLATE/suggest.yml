@@ -1,0 +1,32 @@
+name: Suggest an entry
+description: Suggest an offer that's missing from the list.
+title: "[Add] "
+labels: ["suggestion"]
+body:
+  - type: input
+    id: perk
+    attributes:
+      label: Offer name
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Official link
+      description: The provider's own page, ideally the terms or FAQ.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What do you get, and who qualifies?
+      description: Include the proof needed and whether a card is required, if you know.
+    validations:
+      required: true
+  - type: dropdown
+    id: affiliation
+    attributes:
+      label: Do you work for or promote this provider?
+      options: ["No", "Yes"]
+    validations:
+      required: true

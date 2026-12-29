@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Perks Anywhere</title>
+<meta name="description" content="Student perks, free courses and fellowships you can apply for from outside the US. Each entry lists who qualifies, the proof needed and whether you need a card.">
+<link rel="canonical" href="$home">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Student Perks Anywhere">
+<meta property="og:title" content="Student Perks Anywhere">
+<meta property="og:description" content="Student perks, free courses and fellowships you can apply for from outside the US. Each entry lists who qualifies, the proof needed and whether you need a card.">
+<meta property="og:url" content="$home">
+<meta property="og:image" content="${home}social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Student Perks Anywhere: free tools and courses for students outside the US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Student Perks Anywhere">
+<meta name="twitter:description" content="Student perks, free courses and fellowships you can apply for from outside the US. Each entry lists who qualifies, the proof needed and whether you need a card.">
+<meta name="twitter:image" content="${home}social-preview.png">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/literata-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/public-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="app.js" defer></script>
+<noscript><style>#filters,#tools,#theme{display:none}.layout{grid-template-columns:1fr}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#list">Skip to the list</a>
+<header class="bar wrap">
+  <a class="brand" href="./"><img src="favicon.svg" alt="" width="24" height="24">Student Perks Anywhere</a>
+  <nav aria-label="Main">
+    <a href="#left-out">Left out</a>
+    <a href="$repo">GitHub</a>
+    <button type="button" id="theme">Dark</button>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <div>
+      <h1>Student perks, with the fine print first</h1>
+      <p>Free tools, courses and fellowships for students in any country, with the conditions up front: who qualifies, what proof you need, and whether you need a card. Written for students without a .edu email or a US card.</p>
+    </div>
+    <dl class="stats">
+      <div><dt>Entries</dt><dd>$total</dd></div>
+      <div><dt>No proof</dt><dd>$noproof</dd></div>
+      <div><dt>No card</dt><dd>$nocard</dd></div>
+      <div><dt>Last checked</dt><dd>$checked</dd></div>
+    </dl>
+  </section>
+
+  <div class="layout">
+    <form id="filters" role="search">
+      <label class="field search"><span>Search</span><input type="search" name="q" placeholder="Python, CAD, stipend…" autocomplete="off"></label>
+      <button type="button" id="toggle" aria-expanded="false" aria-controls="more">Filters</button>
+      <div id="more">
+        <label class="field"><span>Category</span><select name="cat"><option value="">Any</option>$cats</select></label>
+        <label class="field"><span>Proof needed</span><select name="proof"><option value="">Any</option>$proofs</select></label>
+        <label class="field"><span>Payment card</span><select name="card"><option value="">Any</option>$cards</select></label>
+        <label class="field"><span>Difficulty</span><select name="level"><option value="">Any</option>$levels</select></label>
+        <button type="reset" id="reset">Clear filters</button>
+        <p class="hint">Difficulty is an editorial rating. Easy: sign up and start. Medium: verification or a cohort. Hard: competitive selection.</p>
+      </div>
+    </form>
+
+    <section id="results" aria-labelledby="count">
+      <div class="toolbar">
+        <h2 id="count" aria-live="polite">$total entries</h2>
+        <div class="tools" id="tools">
+          <button type="button" id="share">Copy link</button>
+          <label><span class="sr">Sort by</span><select name="sort" form="filters">
+            <option value="">Top picks</option>
+            <option value="az">A to Z</option>
+            <option value="easy">Easiest first</option>
+            <option value="cat">By category</option>
+          </select></label>
+        </div>
+      </div>
+      <ol id="list" tabindex="-1">
+$entries
+      </ol>
+      <p id="empty" hidden></p>
+    </section>
+  </div>
+
+  <section id="left-out">
+    <h2>Left out, and why <span>$leftcount</span></h2>
+    <p>Offers that other lists recommend but that are closed, limited to a few countries, or need a .edu email. Checked in $checked.</p>
+    <ul>
+$left
+    </ul>
+  </section>
+
+  <section id="more-lists">
+    <h2>More lists</h2>
+    <p>Broader lists worth browsing. They don't all check country rules, so confirm on the provider's page.</p>
+    <ul>
+      <li><a href="https://www.studentoffers.co/">StudentOffers.co</a><span>A large searchable directory of student offers. Many entries here were first spotted there.</span></li>
+      <li><a href="https://education.github.com/pack">GitHub Student Developer Pack</a><span>The official partner list behind the GitHub pack entries.</span></li>
+      <li><a href="https://github.com/AchoArnold/discount-for-student-dev">discount-for-student-dev</a><span>A long-running list of developer discounts for students, by AchoArnold.</span></li>
+      <li><a href="https://github.com/ShreyamMaity/student-offers">student-offers</a><span>Student offers beyond developer tools, including shopping and travel, by ShreyamMaity.</span></li>
+      <li><a href="https://github.com/lusfern/awesome-education">awesome-education</a><span>Education discounts for students, educators and researchers, by lusfern.</span></li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap">
+  <p>Offers change, so check the official page before you plan around one. Tried something? <a href="$repo/issues/new?template=report.yml">Report whether it worked in your country.</a></p>
+  <p><a href="perks.json">Data (JSON)</a> · <a href="$repo/issues/new?template=suggest.yml">Suggest an entry</a> · <a href="$repo/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="$repo">Star on GitHub</a> · CC0. Not affiliated with any provider listed.</p>
+</footer>
+</body>
+</html>

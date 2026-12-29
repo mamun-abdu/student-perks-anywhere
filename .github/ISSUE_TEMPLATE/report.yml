@@ -1,0 +1,63 @@
+name: "Report: worked / didn't work from my country"
+description: Report whether an offer on this list worked in your country.
+title: "[Report] "
+labels: ["report"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting. Issues are public, so leave out ID cards, documents, email addresses and codes.
+  - type: input
+    id: perk
+    attributes:
+      label: Which offer?
+      placeholder: Figma for Education
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Country you applied from
+      placeholder: Nigeria
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: What happened?
+      options:
+        - Worked
+        - Didn't work
+        - Still waiting
+    validations:
+      required: true
+  - type: dropdown
+    id: proof
+    attributes:
+      label: Proof you used
+      options:
+        - School email
+        - Student ID or enrollment document
+        - SheerID, UNiDAYS or similar
+        - GitHub Student Developer Pack
+        - None
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: card
+    attributes:
+      label: Were you asked for a payment card?
+      options:
+        - "No"
+        - Yes, and my card worked
+        - Yes, and my card was declined
+        - Didn't get that far
+  - type: input
+    id: school
+    attributes:
+      label: School or university (optional)
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: The error message, how long approval took, or what finally worked.
