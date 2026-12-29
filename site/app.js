@@ -1,89 +1,6 @@
 const $ = (s) => document.querySelector(s);
-const form = $("#filters"), list = $("#list"), empty = $("#empty"), toggle = $("#toggle");
-const keys = ["q", "cat", "price", "proof", "card", "level", "sort"];
-const selects = ["cat", "price", "proof", "card", "level"];
-const rank = { easy: 0, medium: 1, hard: 2 };
-const group = (d) => (d.sub ? d.cat + "/" + d.sub : d.cat);
-const cats = [...form.elements.cat.options].map((o) => o.value);
-const price = { free: 0, discount: 1 };
-const items = [...list.children].map((el) => ({
-  el, d: el.dataset, i: +el.dataset.i,
-  name: el.querySelector("h3").textContent,
-  text: (el.dataset.find + " " + [...el.querySelectorAll("h3,p,dd")].map((n) => n.textContent).join(" ")).toLowerCase(),
-}));
-const sorts = {
-  "": (a, b) => a.i - b.i,
-  az: (a, b) => a.name.replace(/^\./, "").localeCompare(b.name.replace(/^\./, "")),
-  easy: (a, b) => rank[a.d.level] - rank[b.d.level] || a.i - b.i,
-  cat: (a, b) => cats.indexOf(group(a.d)) - cats.indexOf(group(b.d)) ||
-    price[a.d.price] - price[b.d.price] || a.name.localeCompare(b.name),
-};
-
-function read() {
-  const s = {};
-  for (const k of keys) {
-    const f = form.elements[k];
-    s[k] = f.value.trim();
-  }
-  return s;
-}
-
-let sorted = "";
-
-function apply() {
-  const s = read();
-  const words = s.q.toLowerCase().split(/\s+/).filter(Boolean);
-  let n = 0;
-  if (s.sort !== sorted) {
-    list.append(...[...items].sort(sorts[s.sort] || sorts[""]).map((it) => it.el));
-    sorted = s.sort;
-  }
-  for (const it of items) {
-    const d = it.d;
-    const ok = (!s.cat || d.cat === s.cat || group(d) === s.cat) && (!s.price || d.price === s.price) && (!s.proof || d.proof.split(" ").includes(s.proof)) &&
-      (!s.card || d.card === s.card) && (!s.level || d.level === s.level) &&
-      words.every((w) => it.text.includes(w));
-    it.el.hidden = !ok;
-    if (ok) n++;
-  }
-  $("#count").textContent = n === items.length ? n + " entries" : n + " of " + items.length + " entries";
-  empty.hidden = n > 0;
-  empty.textContent = "No entries match. Try a shorter search or clear the filters.";
-  const active = selects.filter((k) => s[k]).length;
-  toggle.textContent = active ? "Filters (" + active + ")" : "Filters";
-  const params = new URLSearchParams(keys.filter((k) => s[k]).map((k) => [k, s[k]])).toString();
-  history.replaceState(null, "", (params ? "?" + params : location.pathname) + location.hash);
-}
-
-const params = new URLSearchParams(location.search);
-for (const k of keys) {
-  const v = params.get(k), f = form.elements[k];
-  if (!v) continue;
-  if (k === "q" || [...f.options].some((o) => o.value === v)) f.value = v;
-}
-form.addEventListener("input", apply);
-form.elements.sort.addEventListener("change", apply);
-form.addEventListener("submit", (ev) => ev.preventDefault());
-form.addEventListener("reset", () => setTimeout(apply));
-toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", $("#more").classList.toggle("open")));
-apply();
-
-function openHash() {
-  const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  const det = el && el.querySelector("details");
-  if (det) { det.open = true; el.scrollIntoView(); }
-}
-openHash();
-addEventListener("hashchange", openHash);
-
-$("#share").addEventListener("click", async (ev) => {
-  const b = ev.currentTarget;
-  try { await navigator.clipboard.writeText(location.href); b.textContent = "Copied"; }
-  catch { b.textContent = "Copy from address bar"; }
-  setTimeout(() => (b.textContent = "Copy link"), 1600);
-});
-
 const root = document.documentElement, theme = $("#theme");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
 const isDark = () => (root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
 const label = () => { theme.textContent = isDark() ? "Light" : "Dark"; theme.setAttribute("aria-label", "Switch to " + theme.textContent.toLowerCase() + " theme"); };
 label();
@@ -92,3 +9,161 @@ theme.addEventListener("click", () => {
   try { localStorage.setItem("theme", root.dataset.theme); } catch {}
   label();
 });
+
+const form = $("#filters");
+if (form) initList();
+
+function initList() {
+  const list = $("#list"), empty = $("#empty"), toggle = $("#toggle"), sheet = $("#sheet"), scrim = $("#scrim");
+  const base = new URL(document.body.dataset.root || "./", location.href);
+  const keys = ["q", "cat", "price", "proof", "card", "level", "sort"];
+  const selects = ["cat", "price", "proof", "card", "level"];
+  const rank = { easy: 0, medium: 1, hard: 2 }, price = { free: 0, discount: 1 };
+  const group = (d) => (d.sub ? d.cat + "/" + d.sub : d.cat);
+  const cats = [...form.elements.cat.options].map((o) => o.value);
+  const chips = [...document.querySelectorAll(".chip")];
+  const asks = [...document.querySelectorAll("[data-suggest]")];
+  const askBase = asks[0].href.split("&")[0];
+  const items = [...list.children].map((el) => ({
+    el, d: el.dataset, i: +el.dataset.i,
+    name: el.querySelector("h3").textContent,
+    get text() { return this.t ||= (el.dataset.find + " " + [...el.querySelectorAll("h3,p,dd")].map((n) => n.textContent).join(" ")).toLowerCase(); },
+  }));
+  const sorts = {
+    "": (a, b) => a.i - b.i,
+    az: (a, b) => a.name.replace(/^\./, "").localeCompare(b.name.replace(/^\./, "")),
+    easy: (a, b) => rank[a.d.level] - rank[b.d.level] || a.i - b.i,
+    cat: (a, b) => cats.indexOf(group(a.d)) - cats.indexOf(group(b.d)) ||
+      price[a.d.price] - price[b.d.price] || a.name.localeCompare(b.name),
+  };
+  let sorted = "", shown = [], limit = 30;
+  const start = document.body.dataset.cat, hero = $(".hero-copy"), heroHtml = hero.innerHTML, title = document.title;
+  // Pin relative links so they survive a change of path.
+  for (const a of document.querySelectorAll("a[href]")) if (!/^(#|https?:)/.test(a.getAttribute("href"))) a.href = a.href;
+  for (const i of document.images) i.src = i.src;
+
+  function apply(animate) {
+    const s = {};
+    for (const k of keys) s[k] = form.elements[k].value.trim();
+    const words = s.q.toLowerCase().split(/\s+/).filter(Boolean);
+    const move = animate === true && !still.matches;
+    const before = new Map();
+    if (move) for (const it of shown.slice(0, 12)) before.set(it, it.el.getBoundingClientRect().top);
+    if (s.sort !== sorted) {
+      list.append(...[...items].sort(sorts[s.sort] || sorts[""]).map((it) => it.el));
+      sorted = s.sort;
+    }
+    shown = [];
+    for (const it of items) {
+      const d = it.d;
+      const ok = (!s.cat || d.cat === s.cat || group(d) === s.cat) && (!s.price || d.price === s.price) && (!s.proof || d.proof.split(" ").includes(s.proof)) &&
+        (!s.card || d.card === s.card) && (!s.level || d.level === s.level) &&
+        words.every((w) => it.text.includes(w));
+      if (ok) shown.push(it); else if (!it.el.hidden) it.el.hidden = true;
+    }
+    if (sorted) shown.sort(sorts[sorted]);
+    shown.forEach((it, k) => { if (it.el.hidden !== k >= limit) it.el.hidden = k >= limit; });
+    const rest = shown.length - limit;
+    $("#next").hidden = rest <= 0;
+    $("#next").textContent = "Show " + Math.min(30, rest) + " more (" + rest + " left)";
+    if (move) {
+      const tops = shown.slice(0, 8).map((it) => [it, it.el.getBoundingClientRect().top]);
+      for (const [it, top] of tops) {
+        const dy = before.has(it) ? Math.max(-80, Math.min(80, before.get(it) - top)) : 8;
+        if (dy) it.el.animate([{ transform: "translateY(" + dy + "px)", opacity: before.has(it) ? 1 : 0 }, { transform: "none", opacity: 1 }], { duration: 200, easing: "ease-out" });
+      }
+    }
+    const n = shown.length;
+    $("#count").textContent = n === items.length ? n + " entries" : n + " of " + items.length + " entries";
+    $("#done").textContent = "Show " + n + (n === 1 ? " result" : " results");
+    empty.hidden = n > 0;
+    const active = selects.filter((k) => s[k]).length;
+    toggle.textContent = active ? "Filters (" + active + ")" : "Filters";
+    for (const c of chips) c.setAttribute("aria-pressed", s[c.dataset.k] === c.dataset.v);
+
+    // A top-level category has its own page, so shared links get that page's preview.
+    const page = s.cat && !s.cat.includes("/") ? s.cat : "";
+    const params = new URLSearchParams(keys.filter((k) => s[k] && !(k === "cat" && page)).map((k) => [k, s[k]])).toString();
+    history.replaceState(null, "", base.pathname + (page ? page + "/" : "") + (params ? "?" + params : "") + location.hash);
+
+    if (start) {
+      const away = s.cat !== start;
+      if (away !== hero.hasAttribute("data-away")) {
+        hero.toggleAttribute("data-away", away);
+        if (away) hero.innerHTML = $("#home-hero").innerHTML; else hero.innerHTML = heroHtml;
+        document.title = away ? "Student Perks Anywhere" : title;
+      }
+    }
+
+    const extra = new URLSearchParams();
+    if (s.q) { extra.set("title", "[Add] " + s.q); extra.set("perk", s.q); }
+    if (s.cat) extra.set("details", "Category: " + form.elements.cat.selectedOptions[0].text.trim().replace(/ \(\d+\)$/, "") + "\n\n");
+    for (const a of asks) a.href = askBase + (extra.size ? "&" + extra : "");
+  }
+  const update = () => { limit = 30; apply(true); };
+  $("#next").addEventListener("click", () => {
+    const first = shown[limit];
+    limit += 30;
+    apply();
+    first.el.querySelector("a").focus({ preventScroll: true });
+  });
+
+  form.elements.cat.value = document.body.dataset.cat;
+  const params = new URLSearchParams(location.search);
+  for (const k of keys) {
+    const v = params.get(k), f = form.elements[k];
+    if (!v) continue;
+    if (k === "q" || [...f.options].some((o) => o.value === v)) f.value = v;
+  }
+  form.addEventListener("input", update);
+  form.elements.q.addEventListener("input", update);
+  form.elements.sort.addEventListener("change", update);
+  form.addEventListener("submit", (ev) => ev.preventDefault());
+  form.addEventListener("reset", () => setTimeout(() => { form.elements.cat.value = ""; update(); }));
+  for (const c of chips) c.addEventListener("click", () => {
+    const f = form.elements[c.dataset.k];
+    f.value = f.value === c.dataset.v ? "" : c.dataset.v;
+    update();
+  });
+  apply();
+
+  const behind = [".band", ".searchbar", "#results", ".lower", "footer"].map($);
+  function openSheet(open) {
+    sheet.classList.toggle("open", open);
+    scrim.hidden = !open;
+    document.body.classList.toggle("locked", open);
+    toggle.setAttribute("aria-expanded", open);
+    for (const el of behind) el.inert = open;
+    if (open) { sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true"); $("#close").focus(); }
+    else { sheet.removeAttribute("role"); sheet.removeAttribute("aria-modal"); }
+  }
+  const closeSheet = () => { openSheet(false); toggle.focus(); };
+  toggle.addEventListener("click", () => openSheet(true));
+  for (const el of [$("#close"), $("#done"), scrim]) el.addEventListener("click", closeSheet);
+  addEventListener("keydown", (ev) => { if (ev.key === "Escape" && sheet.classList.contains("open")) closeSheet(); });
+  matchMedia("(min-width: 901px)").addEventListener("change", () => openSheet(false));
+
+  function openHash() {
+    const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const det = el && el.querySelector("details");
+    if (!det) return;
+    const k = shown.findIndex((it) => it.el === el);
+    if (k >= limit) { limit = k + 10; apply(); }
+    det.open = true; el.scrollIntoView();
+  }
+  openHash();
+  addEventListener("hashchange", openHash);
+
+  $("#share").addEventListener("click", async (ev) => {
+    const b = ev.currentTarget;
+    try { await navigator.clipboard.writeText(location.href); b.textContent = "Copied"; }
+    catch { b.textContent = "Copy from address bar"; }
+    setTimeout(() => (b.textContent = "Copy link"), 1600);
+  });
+
+  // The static globe shows first; the live one loads once the page has settled.
+  const later = () => setTimeout(() => {
+    if (!still.matches) import(new URL("globe.js", base)).then((m) => m.start($("#globe"), $("#spin"))).catch(() => {});
+  }, 3500);
+  if (document.readyState === "complete") later(); else addEventListener("load", later);
+}

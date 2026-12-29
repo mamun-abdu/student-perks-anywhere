@@ -1,4 +1,4 @@
-<a href="https://mamun-abdu.github.io/student-perks-anywhere/"><picture><source type="image/svg+xml" srcset="docs/banner.svg"><img src="docs/banner.png" alt="Student Perks Anywhere" width="100%"></picture></a>
+<a href="https://mamun-abdu.github.io/student-perks-anywhere/"><img src="docs/banner.png" alt="Student Perks Anywhere" width="100%"></a>
 
 # Student Perks Anywhere
 
@@ -6,9 +6,9 @@
 
 <!-- summary:start -->
 
-[![entries: 202](https://img.shields.io/badge/entries-202-b3361b?style=flat-square)](#contents) [![last checked: Dec 2026](https://img.shields.io/badge/last%20checked-Dec%202026-625d55?style=flat-square)](https://github.com/mamun-abdu/student-perks-anywhere/commits/main/data/perks.json) [![license: CC0-1.0](https://img.shields.io/badge/license-CC0--1.0-625d55?style=flat-square)](LICENSE)
+[![entries: 202](https://img.shields.io/badge/entries-202-0e5c42?style=flat-square)](#contents) [![last checked: Dec 2026](https://img.shields.io/badge/last%20checked-Dec%202026-52605a?style=flat-square)](https://github.com/mamun-abdu/student-perks-anywhere/commits/main/data/perks.json) [![license: CC0-1.0](https://img.shields.io/badge/license-CC0--1.0-52605a?style=flat-square)](LICENSE)
 
-**[Search and filter all 202 entries on the website](https://mamun-abdu.github.io/student-perks-anywhere/)**
+**[Search and filter all 202 entries on the website](https://mamun-abdu.github.io/student-perks-anywhere/)** · **[Suggest an offer](https://github.com/mamun-abdu/student-perks-anywhere/issues/new?template=suggest.yml&title=%5BAdd%5D%20)**
 
 <!-- summary:end -->
 
@@ -44,6 +44,7 @@ Offers change often, so check the official page before you plan around one.
 ## Contents
 
 - [Start here](#start-here)
+- [Student offers that don't work the way people say](#student-offers-that-dont-work-the-way-people-say)
 - [Developer and cloud](#developer-and-cloud)
   - [Cloud, hosting and domains](#cloud-hosting-and-domains)
   - [IDEs and coding tools](#ides-and-coding-tools)
@@ -93,9 +94,38 @@ Ten picks that suit most students. Each links to its details on the website.
 - [Google Summer of Code](https://mamun-abdu.github.io/student-perks-anywhere/#gsoc) - Paid open source work from home.
 - [MLH Fellowship](https://mamun-abdu.github.io/student-perks-anywhere/#mlh) - An internship alternative open to most countries.
 
+## Student offers that don't work the way people say
+
+Offers that are often recommended without their conditions. The claim is a paraphrase of how the offer tends to come across. The reality comes from the provider's own page. Checked in Dec 2026. [Read this on the website](https://mamun-abdu.github.io/student-perks-anywhere/myths/) or see all 34 under [Left out, and why](#left-out-and-why).
+
+- **Google AI Pro free student year**<br>Claim: Any student can get a free year of Google AI Pro.<br>Reality: The free 12-month trial is US only. Other countries get a paid bundle, and every offer needs a payment method. [Source: support.google.com](https://support.google.com/googleone/answer/17422238?hl=en)
+- **DigitalOcean student credit**<br>Claim: The GitHub Student Developer Pack includes \$200 of DigitalOcean credit.<br>Reality: DigitalOcean left the GitHub pack. The \$200 credit ended on 31 July 2026. [Source: github.com](https://github.com/orgs/community/discussions/201240)
+- **Coursera financial aid**<br>Claim: Coursera financial aid can cover the full cost of a course.<br>Reality: Aid now only lowers the price and can't cover the full cost. [Source: coursera.support](https://www.coursera.support/s/article/learner-000001455)
+- **Coursera audit mode**<br>Claim: You can audit a full Coursera course for free.<br>Reality: Replaced by a preview that only opens the first module of most courses. [Source: blog.coursera.org](https://blog.coursera.org/introducing-courseras-new-course-preview-experience/)
+- **Canva Education**<br>Claim: University students can get Canva Education.<br>Reality: For K-12 teachers and schools. Colleges and universities aren't eligible. [Source: canva.com](https://www.canva.com/education/eligibility-guidelines)
+- **Cursor**<br>Claim: Cursor has a student discount you can apply for.<br>Reality: No standing student discount, only promotions at events. [Source: cursor.com](https://cursor.com/students)
+- **ISC2 free CC exam**<br>Claim: ISC2's Certified in Cybersecurity exam is free for new applicants.<br>Reality: The One Million Certified in Cybersecurity program has closed to new enrollments. [Source: isc2.org](https://www.isc2.org/landing/1mcc)
+- **Cloudflare for Students**<br>Claim: Any student can sign up for Cloudflare for Students.<br>Reality: Only for students in the US with a .edu email. [Source: cloudflare.com](https://www.cloudflare.com/students/)
+
+<details>
+<summary>Show 10 more</summary>
+
+- **Codex for university students**<br>Claim: University students anywhere can get \$100 in Codex credits.<br>Reality: The \$100 in credits is only for verified students in the US and Canada. [Source: chatgpt.com](https://chatgpt.com/codex/students)
+- **Postman Student Program**<br>Claim: You can still take Postman's Student Expert course.<br>Reality: Postman shut the program down and removed the Student Expert course. [Source: community.postman.com](https://community.postman.com/t/important-update-regarding-your-postman-student-expert-course/89518)
+- **Miro Education**<br>Claim: Students can apply for Miro Education.<br>Reality: Not accepting new requests. [Source: help.miro.com](https://help.miro.com/hc/en-us/articles/360017730473)
+- **Oracle Cloud Free Tier**<br>Claim: You can open an Oracle Cloud Free Tier account with any card.<br>Reality: Needs a credit card or a debit card that works like one. Virtual and prepaid cards are refused. [Source: oracle.com](https://www.oracle.com/cloud/free/faq/)
+- **ElevenLabs for Students**<br>Claim: ElevenLabs for Students is open worldwide.<br>Reality: Launched for the US, Canada, EU27, Australia and the UK only. [Source: elevenlabs.io](https://elevenlabs.io/blog/introducing-elevenlabs-for-students)
+- **Google Cloud education credits**<br>Claim: Students can apply for Google Cloud education credits themselves.<br>Reality: A faculty member applies and passes credits to students. [Source: docs.cloud.google.com](https://docs.cloud.google.com/billing/docs/how-to/edu-grants)
+- **Imagine Cup**<br>Claim: Imagine Cup is open to ordinary student teams.<br>Reality: The 2027 edition requires a registered startup. [Source: imaginecup.microsoft.com](https://imaginecup.microsoft.com/support/faq)
+- **OpenWHO certificates**<br>Claim: OpenWHO courses come with a certificate.<br>Reality: The materials are still open, but OpenWHO no longer issues certificates. [Source: openwho.org](https://openwho.org/faq)
+- **Replit student discount**<br>Claim: Any student can get 50% off Replit Core.<br>Reality: The 50% off Core is offered with a .edu email. [Source: replit.com](https://replit.com/edu/students)
+- **GitLab for Education**<br>Claim: Students can apply for GitLab for Education on their own.<br>Reality: Only faculty or staff can apply. Students use their institution's license. [Source: handbook.gitlab.com](https://handbook.gitlab.com/handbook/marketing/developer-relations/programs/education-program/)
+
+</details>
+
 ## Developer and cloud
 
-41 entries. [Filter these on the website](https://mamun-abdu.github.io/student-perks-anywhere/?cat=dev).
+41 entries. [Open on the website](https://mamun-abdu.github.io/student-perks-anywhere/dev/) · [Share image](docs/share/dev.png) · [Suggest an offer](https://github.com/mamun-abdu/student-perks-anywhere/issues/new?template=suggest.yml&title=%5BAdd%5D%20&details=Category%3A%20Developer%20and%20cloud%0A%0A)
 
 ### Cloud, hosting and domains
 
@@ -152,7 +182,7 @@ Ten picks that suit most students. Each links to its details on the website.
 
 ## AI, data and machine learning
 
-20 entries. [Filter these on the website](https://mamun-abdu.github.io/student-perks-anywhere/?cat=ai).
+20 entries. [Open on the website](https://mamun-abdu.github.io/student-perks-anywhere/ai/) · [Share image](docs/share/ai.png) · [Suggest an offer](https://github.com/mamun-abdu/student-perks-anywhere/issues/new?template=suggest.yml&title=%5BAdd%5D%20&details=Category%3A%20AI%2C%20data%20and%20machine%20learning%0A%0A)
 
 ### AI assistants and builders
 
@@ -182,7 +212,7 @@ Ten picks that suit most students. Each links to its details on the website.
 
 ## Security
 
-11 entries. [Filter these on the website](https://mamun-abdu.github.io/student-perks-anywhere/?cat=security).
+11 entries. [Open on the website](https://mamun-abdu.github.io/student-perks-anywhere/security/) · [Share image](docs/share/security.png) · [Suggest an offer](https://github.com/mamun-abdu/student-perks-anywhere/issues/new?template=suggest.yml&title=%5BAdd%5D%20&details=Category%3A%20Security%0A%0A)
 
 - [1Password](https://education.github.com/pack) - Two free years of the password manager, including developer tools. <details><summary><i>Free · GitHub pack · No card · Medium</i></summary><b>Who:</b> Students approved for the GitHub pack. Country limits: not stated.<br><b>Proof:</b> Approved GitHub Student Developer Pack.<br><b>How to claim:</b> Open the GitHub Student Developer Pack page, find this offer and follow its link to activate.<br><b>Note:</b> Plan where your passwords go before the two years end.</details>
 - [Astra Security](https://www.getastra.com/github-student-developer-pack) - Six months of the Pro plan, with a website firewall and malware scanner. <details><summary><i>Free · GitHub pack · Card not stated · Medium · Value: \$144</i></summary><b>Who:</b> Students approved for the GitHub pack. Country limits: not stated.<br><b>Proof:</b> Approved GitHub Student Developer Pack.<br><b>How to claim:</b> Make your GitHub profile public, then claim through Astra's student page.<br><b>Note:</b> Astra says the offer also includes security courses.</details>
@@ -198,7 +228,7 @@ Ten picks that suit most students. Each links to its details on the website.
 
 ## Design, video and audio
 
-20 entries. [Filter these on the website](https://mamun-abdu.github.io/student-perks-anywhere/?cat=design).
+20 entries. [Open on the website](https://mamun-abdu.github.io/student-perks-anywhere/design/) · [Share image](docs/share/design.png) · [Suggest an offer](https://github.com/mamun-abdu/student-perks-anywhere/issues/new?template=suggest.yml&title=%5BAdd%5D%20&details=Category%3A%20Design%2C%20video%20and%20audio%0A%0A)
 
 ### Design tools
 
@@ -228,7 +258,7 @@ Ten picks that suit most students. Each links to its details on the website.
 
 ## Engineering, CAD and games
 
-22 entries. [Filter these on the website](https://mamun-abdu.github.io/student-perks-anywhere/?cat=eng).
+22 entries. [Open on the website](https://mamun-abdu.github.io/student-perks-anywhere/eng/) · [Share image](docs/share/eng.png) · [Suggest an offer](https://github.com/mamun-abdu/student-perks-anywhere/issues/new?template=suggest.yml&title=%5BAdd%5D%20&details=Category%3A%20Engineering%2C%20CAD%20and%20games%0A%0A)
 
 ### CAD and simulation
 
@@ -263,7 +293,7 @@ Ten picks that suit most students. Each links to its details on the website.
 
 ## Research and productivity
 
-19 entries. [Filter these on the website](https://mamun-abdu.github.io/student-perks-anywhere/?cat=work).
+19 entries. [Open on the website](https://mamun-abdu.github.io/student-perks-anywhere/work/) · [Share image](docs/share/work.png) · [Suggest an offer](https://github.com/mamun-abdu/student-perks-anywhere/issues/new?template=suggest.yml&title=%5BAdd%5D%20&details=Category%3A%20Research%20and%20productivity%0A%0A)
 
 ### Research and writing
 
@@ -292,7 +322,7 @@ Ten picks that suit most students. Each links to its details on the website.
 
 ## Courses and certificates
 
-44 entries. [Filter these on the website](https://mamun-abdu.github.io/student-perks-anywhere/?cat=learn).
+44 entries. [Open on the website](https://mamun-abdu.github.io/student-perks-anywhere/learn/) · [Share image](docs/share/learn.png) · [Suggest an offer](https://github.com/mamun-abdu/student-perks-anywhere/issues/new?template=suggest.yml&title=%5BAdd%5D%20&details=Category%3A%20Courses%20and%20certificates%0A%0A)
 
 ### Programming
 
@@ -352,7 +382,7 @@ Ten picks that suit most students. Each links to its details on the website.
 
 ## Languages and study
 
-5 entries. [Filter these on the website](https://mamun-abdu.github.io/student-perks-anywhere/?cat=lang).
+5 entries. [Open on the website](https://mamun-abdu.github.io/student-perks-anywhere/lang/) · [Share image](docs/share/lang.png) · [Suggest an offer](https://github.com/mamun-abdu/student-perks-anywhere/issues/new?template=suggest.yml&title=%5BAdd%5D%20&details=Category%3A%20Languages%20and%20study%0A%0A)
 
 - [Anki](https://apps.ankiweb.net/) - Spaced-repetition flashcards, free on desktop and Android. <details><summary><i>Free · No proof · No card · Easy</i></summary><b>Who:</b> Anyone. Country limits: not stated.<br><b>Proof:</b> No student proof mentioned.<br><b>How to claim:</b> Download Anki from ankiweb.net.<br><b>Note:</b> Syncing is free. The iOS app, AnkiMobile, is paid.</details>
 - [British Council LearnEnglish](https://learnenglish.britishcouncil.org/frequently-asked-questions) - Free English lessons and practice from the British Council. <details><summary><i>Free · No proof · No card · Easy</i></summary><b>Who:</b> Anyone. Country limits: not stated.<br><b>Proof:</b> No student proof mentioned.<br><b>How to claim:</b> Open any lesson. No account is needed.<br><b>Note:</b> A free account, for ages 18+, adds the Learning hub activities.</details>
@@ -362,7 +392,7 @@ Ten picks that suit most students. Each links to its details on the website.
 
 ## Programs, hackathons and fellowships
 
-15 entries. [Filter these on the website](https://mamun-abdu.github.io/student-perks-anywhere/?cat=programs).
+15 entries. [Open on the website](https://mamun-abdu.github.io/student-perks-anywhere/programs/) · [Share image](docs/share/programs.png) · [Suggest an offer](https://github.com/mamun-abdu/student-perks-anywhere/issues/new?template=suggest.yml&title=%5BAdd%5D%20&details=Category%3A%20Programs%2C%20hackathons%20and%20fellowships%0A%0A)
 
 ### Open source and internships
 
@@ -390,7 +420,7 @@ Ten picks that suit most students. Each links to its details on the website.
 
 ## News and streaming
 
-5 entries. [Filter these on the website](https://mamun-abdu.github.io/student-perks-anywhere/?cat=news).
+5 entries. [Open on the website](https://mamun-abdu.github.io/student-perks-anywhere/news/) · [Share image](docs/share/news.png) · [Suggest an offer](https://github.com/mamun-abdu/student-perks-anywhere/issues/new?template=suggest.yml&title=%5BAdd%5D%20&details=Category%3A%20News%20and%20streaming%0A%0A)
 
 - [Apple Music student plan](https://support.apple.com/en-us/106008) - A discounted monthly subscription for up to 48 months. <details><summary><i>Discount · School email · Card needed · Medium</i></summary><b>Who:</b> Students at degree-granting universities. Availability varies by country.<br><b>Proof:</b> Student ID and student email.<br><b>How to claim:</b> In the Music app, choose the trial offer, then Student, and verify.<br><b>Card:</b> Yes, paid plan.<br><b>Note:</b> Apple asks you to reverify your student status.</details>
 - [Financial Times student offer](https://subs.ft.com/student) - 50% off Standard Digital for up to four years. <details><summary><i>Discount · ID or document check · Card needed · Medium</i></summary><b>Who:</b> Students. Country limits: not stated.<br><b>Proof:</b> The FT may ask for proof of student status.<br><b>How to claim:</b> Subscribe from the FT's student page.<br><b>Card:</b> Yes, paid plan.<br><b>Note:</b> Check first whether your university already gives free access. Sources: <a href="https://help.ft.com/faq/personal-subscriptions/is-there-a-student-subscription/">1</a>.</details>
@@ -475,6 +505,12 @@ Broader lists worth browsing. They don't all check country rules, so confirm on 
 - [student-offers](https://github.com/ShreyamMaity/student-offers) - Student offers beyond developer tools, including shopping and travel.
 - [awesome-education](https://github.com/lusfern/awesome-education) - Education discounts for students, educators and researchers.
 
+## Images to share
+
+Each category has a 1080×1350 image in [docs/share](docs/share). You're free to repost them.
+
+<p><a href="docs/share/myths.png"><img src="docs/share/myths.png" alt="Share image: student offers that don't work the way people say" width="32%"></a> <a href="docs/share/dev.png"><img src="docs/share/dev.png" alt="Share image: developer and cloud" width="32%"></a> <a href="docs/share/learn.png"><img src="docs/share/learn.png" alt="Share image: courses and certificates" width="32%"></a></p>
+
 ## Contributing
 
 Tried an offer? [Report whether it worked in your country](https://github.com/mamun-abdu/student-perks-anywhere/issues/new?template=report.yml). You can also [suggest a missing one](https://github.com/mamun-abdu/student-perks-anywhere/issues/new?template=suggest.yml) or [flag one that changed](https://github.com/mamun-abdu/student-perks-anywhere/issues/new?template=outdated.yml). To edit the list yourself, read the [contributing guide](CONTRIBUTING.md).
@@ -483,4 +519,4 @@ If this list saved you some time, star the repo so other students can find it.
 
 ## Footnotes
 
-This page and the website are generated from [data/perks.json](data/perks.json), and the links are checked every week. The fonts in `site/fonts` keep their SIL Open Font License. Product names belong to their owners. This list isn't affiliated with any of them.
+This page and the website are generated from [data/perks.json](data/perks.json), and the links are checked every week. The fonts in `site/fonts` keep their SIL Open Font License, and the globe uses [cobe](site/cobe-LICENSE.txt) under the MIT license. Product names belong to their owners. This list isn't affiliated with any of them.

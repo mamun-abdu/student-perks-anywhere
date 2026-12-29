@@ -3,74 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Student Perks Anywhere</title>
-<meta name="description" content="$total student perks, free courses and fellowships open to students outside the US. Each entry lists who qualifies, the proof needed and whether you need a card.">
-<link rel="canonical" href="$home">
+<title>$title</title>
+<meta name="description" content="$desc">
+<link rel="canonical" href="$url">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Student Perks Anywhere">
-<meta property="og:title" content="Student Perks Anywhere">
-<meta property="og:description" content="$total student perks, free courses and fellowships open to students outside the US. Each entry lists who qualifies, the proof needed and whether you need a card.">
-<meta property="og:url" content="$home">
-<meta property="og:image" content="${home}social-preview.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Student Perks Anywhere: free tools and courses for students outside the US">
+<meta property="og:title" content="$title">
+<meta property="og:description" content="$desc">
+<meta property="og:url" content="$url">
+<meta property="og:image" content="$image">
+<meta property="og:image:width" content="$iw">
+<meta property="og:image:height" content="$ih">
+<meta property="og:image:alt" content="$alt">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Student Perks Anywhere">
-<meta name="twitter:description" content="$total student perks, free courses and fellowships open to students outside the US. Each entry lists who qualifies, the proof needed and whether you need a card.">
-<meta name="twitter:image" content="${home}social-preview.png">
+<meta name="twitter:title" content="$title">
+<meta name="twitter:description" content="$desc">
+<meta name="twitter:image" content="$image">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/literata-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/public-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#0f3328">
+<link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
+<link rel="preload" href="${root}fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${root}fonts/body.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${root}style.css">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script src="app.js" defer></script>
-<noscript><style>#filters,#tools,#theme{display:none}.layout{grid-template-columns:1fr}</style></noscript>
+<script src="${root}app.js" defer></script>
+<noscript><style>.js{display:none!important}.layout{grid-template-columns:1fr}</style></noscript>
 </head>
-<body>
+<body data-root="$root" data-cat="$cat">
 <a class="skip" href="#list">Skip to the list</a>
+<div class="band">
 <header class="bar wrap">
-  <a class="brand" href="./"><img src="favicon.svg" alt="" width="24" height="24">Student Perks Anywhere</a>
+  <a class="brand" href="${root}./"><img src="${root}favicon.svg" alt="" width="26" height="26">Student Perks Anywhere</a>
   <nav aria-label="Main">
-    <a href="#left-out">Left out</a>
-    <a href="$repo">GitHub</a>
-    <button type="button" id="theme">Dark</button>
+    <a class="wide" href="${root}myths/">Offers that don't hold up</a>
+    <a class="wide" href="$repo">GitHub</a>
+    <a class="btn-s" href="$suggest" data-suggest>Suggest<span class="wide-i"> an offer</span></a>
+    <button type="button" id="theme" class="js">Dark</button>
   </nav>
 </header>
-<main class="wrap">
-  <section class="intro">
-    <div>
-      <h1>Student perks, with the fine print first</h1>
-      <p>Free tools, discounts, courses and fellowships open to students outside the US. See who qualifies, what proof you need and whether a card is required before you apply.</p>
+<section class="hero wrap">
+    <div class="hero-copy">
+      <p class="kicker">Checked against official terms, $checked</p>
+      <h1>$h1</h1>
+      <p class="lede">$lede</p>
+      <dl class="stats">
+        <div><dt>Entries</dt><dd>$n</dd></div>
+        <div><dt>No proof needed</dt><dd>$noproof</dd></div>
+        <div><dt>No card needed</dt><dd>$nocard</dd></div>
+      </dl>
     </div>
-    <dl class="stats">
-      <div><dt>Entries</dt><dd>$total</dd></div>
-      <div><dt>No proof</dt><dd>$noproof</dd></div>
-      <div><dt>No card</dt><dd>$nocard</dd></div>
-      <div><dt>Last checked</dt><dd>$checked</dd></div>
-    </dl>
+    <figure class="globe" id="globe">
+      <img src="${root}globe.svg" alt="" width="400" height="400">
+      <button type="button" id="spin" hidden>Pause</button>
+    </figure>
+    <p class="more"><a href="${root}myths/">$mythcount student offers that don't hold up</a></p>
   </section>
-
-  <div class="layout">
-    <form id="filters" role="search">
-      <label class="field search"><span>Search</span><input type="search" name="q" placeholder="Python, CAD, stipend…" autocomplete="off"></label>
-      <button type="button" id="toggle" aria-expanded="false" aria-controls="more">Filters</button>
-      <div id="more">
-        <label class="field"><span>Category</span><select name="cat"><option value="">Any</option>$cats</select></label>
-        <label class="field"><span>Price</span><select name="price"><option value="">Any</option>$prices</select></label>
-        <label class="field"><span>Proof needed</span><select name="proof"><option value="">Any</option>$proofs</select></label>
-        <label class="field"><span>Payment card</span><select name="card"><option value="">Any</option>$cards</select></label>
-        <label class="field"><span>Difficulty</span><select name="level"><option value="">Any</option>$levels</select></label>
-        <button type="reset" id="reset">Clear filters</button>
-        <p class="hint">Difficulty is an editorial rating. Easy: sign up and start. Medium: verification or a cohort. Hard: competitive selection.</p>
+</div>
+<main>
+    <div class="searchbar js">
+      <div class="wrap row">
+        <label class="search"><span class="sr">Search</span><input type="search" name="q" form="filters" placeholder="Search Python, CAD, stipend…" autocomplete="off"></label>
+        <button type="button" id="toggle" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheet">Filters</button>
       </div>
-    </form>
-
+      <div class="wrap chips" role="group" aria-label="Quick filters">
+        <button type="button" class="chip" data-k="card" data-v="no" aria-pressed="false">No card needed</button>
+        <button type="button" class="chip" data-k="proof" data-v="none" aria-pressed="false">No proof needed</button>
+        <button type="button" class="chip" data-k="price" data-v="free" aria-pressed="false">Free</button>
+        <button type="button" class="chip" data-k="level" data-v="easy" aria-pressed="false">Easy to claim</button>
+        <button type="button" class="chip" data-k="proof" data-v="github" aria-pressed="false">GitHub pack</button>
+        <button type="button" class="chip" data-k="proof" data-v="id" aria-pressed="false">Takes an ID</button>
+      </div>
+    </div>
+    <div id="scrim" hidden></div>
+  <div class="wrap layout">
+  <form id="filters" role="search" aria-label="Filter offers" class="js">
+      <div id="sheet" aria-label="Filters">
+        <div class="sheet-head"><h2>Filters</h2><button type="button" id="close">Close</button></div>
+        <div class="fields">
+          <label class="field"><span>Category</span><select name="cat"><option value="">Any category</option>$cats</select></label>
+          <label class="field"><span>Price</span><select name="price"><option value="">Any</option>$prices</select></label>
+          <label class="field"><span>Proof needed</span><select name="proof"><option value="">Any</option>$proofs</select></label>
+          <label class="field"><span>Payment card</span><select name="card"><option value="">Any</option>$cards</select></label>
+          <label class="field"><span>Difficulty</span><select name="level"><option value="">Any</option>$levels</select></label>
+          <p class="hint">Difficulty is an editorial rating. Easy: sign up and start. Medium: verification or a cohort. Hard: competitive selection.</p>
+        </div>
+        <div class="sheet-foot"><button type="reset" id="reset">Clear all</button><button type="button" id="done" class="btn">Show results</button></div>
+      </div>
+  </form>
     <section id="results" aria-labelledby="count">
       <div class="toolbar">
-        <h2 id="count" aria-live="polite">$total entries</h2>
-        <div class="tools" id="tools">
+        <h2 id="count" aria-live="polite">$count</h2>
+        <div class="tools js">
           <button type="button" id="share">Copy link</button>
           <label><span class="sr">Sort by</span><select name="sort" form="filters">
             <option value="">Top picks</option>
@@ -83,32 +106,52 @@
       <ol id="list" tabindex="-1">
 $entries
       </ol>
-      <p id="empty" hidden></p>
+      <button type="button" id="next" hidden></button>
+      <p id="empty" hidden>No entries match. Try a shorter search or clear the filters. If you know one that fits, <a href="$suggest" data-suggest>suggest it</a>.</p>
     </section>
   </div>
 
-  <section id="left-out">
-    <h2>Left out, and why <span>$leftcount</span></h2>
-    <p>Offers that other lists recommend but that have ended, are limited to a few countries, need a .edu email, or can't be claimed by individual students. Checked in $checked.</p>
-    <ul>
-$left
-    </ul>
+  <div class="wrap lower">
+  <section class="ask" aria-labelledby="ask-h">
+    <div><h2 id="ask-h">Know an offer that's missing?</h2><p>Send the name and a link to the provider's own terms. It opens a short form on GitHub.</p></div>
+    <a class="btn" href="$suggest" data-suggest>Suggest an offer</a>
   </section>
 
-  <section id="more-lists">
+  <section id="browse" class="block">
+    <h2>Browse by category</h2>
+    <ul class="catlist">$catlinks</ul>
+  </section>
+
+  <section id="left-out" class="block">
+    <h2>Left out, and why <span>$leftcount</span></h2>
+    <p>Offers that other lists recommend but that have ended, are limited to a few countries, need a .edu email, or can't be claimed by individual students. Checked in $checked. <a href="${root}myths/">Read the $mythcount most common mix-ups.</a></p>
+    <details class="fold"><summary>Show all $leftcount</summary>
+    <ul class="pairs">
+$left
+    </ul></details>
+  </section>
+
+  <section id="images" class="block">
+    <h2>Images to share</h2>
+    <p>One 1080×1350 image per category. Free to repost.</p>
+    <ul class="catlist">$images</ul>
+  </section>
+
+  <section id="more-lists" class="block">
     <h2>More lists</h2>
     <p>Broader lists worth browsing. They don't all check country rules, so confirm on the provider's page.</p>
-    <ul>
+    <ul class="pairs">
       <li><a href="https://www.studentoffers.co/">StudentOffers.co</a><span>A large searchable directory of student offers. Many entries here were first spotted there.</span></li>
       <li><a href="https://github.com/AchoArnold/discount-for-student-dev">discount-for-student-dev</a><span>A long-running list of developer discounts for students, by AchoArnold.</span></li>
       <li><a href="https://github.com/ShreyamMaity/student-offers">student-offers</a><span>Student offers beyond developer tools, including shopping and travel, by ShreyamMaity.</span></li>
       <li><a href="https://github.com/lusfern/awesome-education">awesome-education</a><span>Education discounts for students, educators and researchers, by lusfern.</span></li>
     </ul>
   </section>
+  </div>
 </main>
 <footer class="wrap">
   <p>Offers change, so check the official page before you plan around one. Tried something? <a href="$repo/issues/new?template=report.yml">Report whether it worked in your country.</a></p>
-  <p><a href="perks.json">Data (JSON)</a> · <a href="$repo/issues/new?template=suggest.yml">Suggest an entry</a> · <a href="$repo/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="$repo">Star on GitHub</a> · <a href="$repo/blob/main/LICENSE">CC0</a>. Not affiliated with any provider listed.</p>
+  <p><a href="${root}perks.json">Data (JSON)</a> · <a href="$repo/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="$repo">Star on GitHub</a> · <a href="$repo/blob/main/LICENSE">CC0</a>. Not affiliated with any provider listed.</p>
 </footer>
 </body>
 </html>

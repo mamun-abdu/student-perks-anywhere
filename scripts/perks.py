@@ -15,7 +15,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from string import Template
-from urllib.parse import quote
+from urllib.parse import quote, urlencode, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "perks.json"
@@ -27,6 +27,13 @@ HOME = "https://mamun-abdu.github.io/student-perks-anywhere/"
 FIELDS = ["id", "section", "name", "url", "get", "who", "proof", "proof_types",
           "card", "card_required", "difficulty", "price", "value", "claim", "notes", "status"]
 UNSTATED = "Not stated"
+SHARE = ROOT / "docs" / "share"
+MYTHS = "Student offers that don't work the way people say"
+MYTH_INTRO = ("Offers that are often recommended without their conditions. The claim is a paraphrase "
+              "of how the offer tends to come across. The reality comes from the provider's own page.")
+TAGLINE = "Student perks that work outside the US"
+LEDE = ("Free tools, discounts, courses and fellowships. Each entry says who qualifies, "
+        "what proof you need and whether a card is required.")
 
 
 def load():
@@ -49,6 +56,7 @@ def load():
             errors.append(f"{pid}: unknown proof type")
         if not p.get("url", "").startswith("https://"):
             errors.append(f"{pid}: url must be https")
+    errors += [f"{x['name']}: myth needs a claim" for x in data["left_out"] if "myth" in x and not x.get("claim")]
     if errors:
         sys.exit("\n".join(errors))
     order = {}
@@ -58,7 +66,19 @@ def load():
     data["perks"].sort(key=lambda p: (order[(p["section"], p.get("sub"))],
                                       p["price"] != "free", alpha(p["name"])))
     data["left_out"].sort(key=lambda x: alpha(x["name"]))
+    data["myths"] = sorted((x for x in data["left_out"] if "myth" in x), key=lambda x: x["myth"])
     return data
+
+
+def suggest_url(category=""):
+    q = {"template": "suggest.yml", "title": "[Add] "}
+    if category:
+        q["details"] = f"Category: {category}\n\n"
+    return f"{REPO}/issues/new?" + urlencode(q, quote_via=quote)
+
+
+def domain(url):
+    return urlparse(url).netloc.removeprefix("www.")
 
 
 def alpha(name):
@@ -87,10 +107,11 @@ def badge(label, value, color, href):
 
 def summary(data):
     n = len(data["perks"])
-    badges = " ".join([badge("entries", str(n), "b3361b", "#contents"),
-                       badge("last checked", data["checked"], "625d55", f"{REPO}/commits/main/data/perks.json"),
-                       badge("license", "CC0-1.0", "625d55", "LICENSE")])
-    return f"{badges}\n\n**[Search and filter all {n} entries on the website]({HOME})**"
+    badges = " ".join([badge("entries", str(n), "0e5c42", "#contents"),
+                       badge("last checked", data["checked"], "52605a", f"{REPO}/commits/main/data/perks.json"),
+                       badge("license", "CC0-1.0", "52605a", "LICENSE")])
+    return (f"{badges}\n\n**[Search and filter all {n} entries on the website]({HOME})** · "
+            f"**[Suggest an offer]({suggest_url()})**")
 
 
 def proof_label(data, p):
@@ -133,7 +154,7 @@ def groups(data, s):
 
 def render(data):
     perks = data["perks"]
-    out = ["## Contents", "", "- [Start here](#start-here)"]
+    out = ["## Contents", "", "- [Start here](#start-here)", f"- [{MYTHS}](#{slug(MYTHS)})"]
     for s in data["sections"]:
         out.append(f"- [{s['title']}](#{slug(s['title'])})")
         out += [f"  - [{x['title']}](#{slug(x['title'])})" for x in s.get("subsections", [])]
@@ -143,11 +164,18 @@ def render(data):
             "Ten picks that suit most students. Each links to its details on the website.", ""]
     for p in sorted((p for p in perks if "top" in p), key=lambda p: p["top"]):
         out.append(f"- [{p['name']}]({HOME}#{p['id']}) - {md(p['top_reason'])}")
-    out.append("")
+    myths = [f"- **{x['name']}**<br>Claim: {md(x['claim'])}<br>Reality: {md(x['why'])} "
+             f"[Source: {domain(x['url'])}]({x['url']})" for x in data["myths"]]
+    out += ["", f"## {MYTHS}", "",
+            f"{MYTH_INTRO} Checked in {data['checked']}. [Read this on the website]({HOME}myths/) "
+            f"or see all {len(data['left_out'])} under [Left out, and why](#left-out-and-why).", ""]
+    out += myths[:8] + ["", "<details>", f"<summary>Show {len(myths) - 8} more</summary>", ""] + myths[8:]
+    out += ["", "</details>", ""]
 
     for s in data["sections"]:
         n = sum(p["section"] == s["id"] for p in perks)
-        out += [f"## {s['title']}", "", f"{n} entries. [Filter these on the website]({HOME}?cat={s['id']}).", ""]
+        out += [f"## {s['title']}", "", f"{n} entries. [Open on the website]({HOME}{s['id']}/) · [Share image](docs/share/{s['id']}.png) · "
+            f"[Suggest an offer]({suggest_url(s['title'])})", ""]
         for sub, items in groups(data, s):
             if sub:
                 out += [f"### {sub['title']}", ""]
@@ -197,15 +225,20 @@ def entry(data, p, i, titles):
     src = "".join(f'<a href="{e(u)}">Source {n}</a>' for n, u in enumerate(p.get("sources", []), 2))
     report = f"{REPO}/issues/new?template=report.yml&amp;perk={quote(p['name'])}"
     value = f'<span class="value">{e(p["value"])}</span>' if p["value"] != UNSTATED else ""
+    tag = lambda text, kind="": f'<span class="{kind}">{e(text)}</span>' if kind else f"<span>{e(text)}</span>"
+    tags = (tag(data["prices"][p["price"]], "ok" if p["price"] == "free" else "")
+            + tag(proof, "ok" if "none" in p["proof_types"] else "na" if p["proof_types"] == ["unknown"] else "")
+            + tag(card, {"no": "ok", "yes": "warn", "unknown": "na"}[p["card_required"]])
+            + tag(data["difficulties"][p["difficulty"]], f'lvl lvl-{p["difficulty"]}'))
     return (
         f'<li class="entry" id="{p["id"]}" data-i="{i}" data-cat="{p["section"]}" data-sub="{sub}" data-price="{p["price"]}" '
         f'data-find="{e(titles[p["section"]])}" '
         f'data-proof="{" ".join(p["proof_types"])}" data-card="{p["card_required"]}" '
         f'data-level="{p["difficulty"]}">'
-        f'<div class="head"><h3><a href="{e(p["url"])}">{e(p["name"])}</a></h3>{pick}{value}</div>'
+        f'<p class="where"><span>{e(where)}</span>{pick}</p>'
+        f'<div class="head"><h3><a href="{e(p["url"])}">{e(p["name"])}</a></h3>{value}</div>'
         f'<p class="get">{e(p["get"])}</p>'
-        f'<p class="meta"><span>{e(where)}</span><span>{data["prices"][p["price"]]}</span><span>{e(proof)}</span>'
-        f'<span>{card}</span><span class="lvl lvl-{p["difficulty"]}">{data["difficulties"][p["difficulty"]]}</span></p>'
+        f'<p class="meta">{tags}</p>'
         f'<details><summary>How to claim<span class="sr"> {e(p["name"])}</span></summary>'
         f'<dl>{dl}</dl><p class="foot"><span>{status}</span>{src}'
         f'<a href="{report}">Report what happened</a></p></details></li>'
@@ -223,31 +256,89 @@ def categories(data):
     return "".join(out)
 
 
+def counts(perks):
+    return dict(n=len(perks), nocard=sum(p["card_required"] == "no" for p in perks),
+                noproof=sum("none" in p["proof_types"] for p in perks))
+
+
+def write_page(template, path, common, **fields):
+    image = f"share/og/{path}.png" if path else "social-preview.png"
+    w, h = (1200, 630) if path else (1280, 640)
+    page = Template((SITE / template).read_text(encoding="utf-8")).substitute(
+        common, root="../" if path else "", url=HOME + (path + "/" if path else ""),
+        image=HOME + image, iw=w, ih=h, **fields)
+    folder = OUT / path
+    folder.mkdir(exist_ok=True)
+    (folder / "index.html").write_text(page, encoding="utf-8")
+
+
 def site():
     data = load()
     perks = data["perks"]
     titles = {s["id"]: s["title"] for s in data["sections"]}
     titles |= {x["id"]: x["title"] for s in data["sections"] for x in s.get("subsections", [])}
     ordered = sorted(perks, key=lambda p: p.get("top", 99))
-    page = Template((SITE / "index.html").read_text(encoding="utf-8")).substitute(
-        home=HOME, repo=REPO, total=len(perks), checked=e(data["checked"]),
-        nocard=sum(p["card_required"] == "no" for p in perks),
-        noproof=sum("none" in p["proof_types"] for p in perks),
+    rows = [(p["section"], entry(data, p, i, titles)) for i, p in enumerate(ordered)]
+    common = dict(home=HOME, repo=REPO, total=len(perks), checked=e(data["checked"]),
+                  leftcount=len(data["left_out"]), mythcount=len(data["myths"]))
+    shared = dict(
         cats=categories(data),
         prices=options(data["prices"].items(), (p["price"] for p in perks)),
         proofs=options(data["proof_types"].items(), (t for p in perks for t in p["proof_types"])),
         cards=options(data["card_options"].items(), (p["card_required"] for p in perks)),
         levels=options(data["difficulties"].items(), (p["difficulty"] for p in perks)),
-        entries="\n".join(entry(data, p, i, titles) for i, p in enumerate(ordered)),
         left="\n".join(f'<li><a href="{e(x["url"])}">{e(x["name"])}</a><span>{e(x["why"])}</span></li>'
-                       for x in data["left_out"]),
-        leftcount=len(data["left_out"]),
+                        for x in data["left_out"]),
     )
+    by_cat = {s["id"]: [p for p in perks if p["section"] == s["id"]] for s in data["sections"]}
+
+    def links(root):
+        cats = "".join(f'<li><a href="{root}{s["id"]}/">{e(s["title"])}<span>{len(by_cat[s["id"]])}</span></a></li>'
+                       for s in data["sections"])
+        imgs = [("myths", "Offers that don't hold up")] + [(s["id"], s["title"]) for s in data["sections"]]
+        imgs = "".join(f'<li><a href="{root}share/{k}.png" download="student-perks-{k}.png">{e(t)}<span>PNG</span></a></li>'
+                       for k, t in imgs)
+        return dict(catlinks=cats, images=imgs)
+
     shutil.rmtree(OUT, ignore_errors=True)
-    shutil.copytree(SITE, OUT)
-    (OUT / "index.html").write_text(page, encoding="utf-8")
+    shutil.copytree(SITE, OUT, ignore=shutil.ignore_patterns("*.html"))
+    home = dict(h1=TAGLINE, lede=LEDE, **counts(perks))
+    write_page("index.html", "", common, **shared, **links(""), **home, cat="",
+               title="Student Perks Anywhere", alt="Student Perks Anywhere: " + TAGLINE.lower(),
+               desc=f"{len(perks)} student perks, free courses and fellowships open to students outside the US. "
+                    "Each entry lists who qualifies, the proof needed and whether you need a card.",
+               count=f"{len(perks)} entries", suggest=e(suggest_url()), entries="\n".join(r for _, r in rows))
+    template = (SITE / "index.html").read_text(encoding="utf-8")
+    hero = template.split('<div class="hero-copy">')[1].split("</div>\n    <figure")[0]
+    hero = Template(hero).substitute(common, **home)
+    for s in data["sections"]:
+        sid, items = s["id"], by_cat[s["id"]]
+        top = [p["name"] for p in sorted(items, key=lambda p: p.get("featured", 99))[:3]]
+        names = ", ".join(top[:-1]) + " and " + top[-1]
+        write_page("index.html", sid, common, **shared, **links("../"), **counts(items), cat=sid,
+                   h1=e(s["title"]), lede=e(f"{names} and more. " + LEDE.split(". ", 1)[1]),
+                   title=e(f"{s['title']} | Student Perks Anywhere"), alt=e(f"{s['title']}: student offers"),
+                   desc=e(f"{len(items)} student offers including {names}. Who qualifies, the proof needed and whether you need a card."),
+                   count=f"{len(items)} of {len(perks)} entries", suggest=e(suggest_url(s["title"])),
+                   entries="\n".join(r if c == sid else r.replace("<li ", "<li hidden ", 1) for c, r in rows))
+        f = OUT / sid / "index.html"
+        f.write_text(f.read_text(encoding="utf-8").replace("</body>", f'<template id="home-hero">{hero}</template>\n</body>'), encoding="utf-8")
+    myths = "\n".join(
+        f'<li><h2>{e(x["name"])}</h2><dl><div class="c"><dt>Claim</dt><dd>{e(x["claim"])}</dd></div>'
+        f'<div class="r"><dt>Reality</dt><dd>{e(x["why"])}</dd></div></dl>'
+        f'<p class="src">Source: <a href="{e(x["url"])}">{e(domain(x["url"]))}<span class="sr"> on {e(x["name"])}</span></a></p></li>'
+        for x in data["myths"])
+    write_page("myths.html", "myths", common, cat="", myths=myths, suggest=e(suggest_url()),
+               title=e(MYTHS), alt=e(MYTHS),
+               desc=f"{len(data['myths'])} student offers, including Google AI Pro, DigitalOcean and Coursera, "
+                    "checked against the providers' own terms.")
+    (OUT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        + "".join(f"<url><loc>{HOME}{p}</loc></url>" for p in ["", "myths/"] + [s["id"] + "/" for s in data["sections"]])
+        + "</urlset>\n", encoding="utf-8")
     shutil.copy(DATA, OUT / "perks.json")
     shutil.copy(ROOT / "docs" / "social-preview.png", OUT / "social-preview.png")
+    shutil.copytree(SHARE, OUT / "share")
     print(f"Wrote {len(perks)} entries to _site/")
 
 

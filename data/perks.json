@@ -188,7 +188,8 @@
         "https://docs.github.com/en/education/about-github-education/github-education-for-students/solving-problems-with-your-github-education-access"
       ],
       "top": 1,
-      "top_reason": "One approval unlocks dozens of the offers below."
+      "top_reason": "One approval unlocks dozens of the offers below.",
+      "featured": 1
     },
     {
       "id": "jetbrains",
@@ -211,7 +212,8 @@
       "value": "Not stated",
       "claim": "Apply on the JetBrains Student Pack page with a university email, an ISIC/ITIC card or your GitHub pack.",
       "notes": "Renew every year. Non-commercial use only, so no freelance work.",
-      "status": "official"
+      "status": "official",
+      "featured": 3
     },
     {
       "id": "azure",
@@ -237,7 +239,8 @@
         "https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0170p/"
       ],
       "top": 2,
-      "top_reason": "$100 of cloud credit without a card."
+      "top_reason": "$100 of cloud credit without a card.",
+      "featured": 2
     },
     {
       "id": "codespaces",
@@ -261,7 +264,8 @@
       "status": "official",
       "sources": [
         "https://docs.github.com/en/billing/concepts/product-billing/github-codespaces"
-      ]
+      ],
+      "featured": 4
     },
     {
       "id": "namecheap",
@@ -303,7 +307,8 @@
       "value": "Not stated",
       "claim": "Open the GitHub Student Developer Pack page, find this offer and follow its link to activate.",
       "notes": "Use your own unique address on the account. Name.com may treat a shared one as a duplicate request.",
-      "status": "official"
+      "status": "official",
+      "featured": 6
     },
     {
       "id": "heroku",
@@ -348,7 +353,8 @@
       "status": "official",
       "sources": [
         "https://education.github.com/pack"
-      ]
+      ],
+      "featured": 5
     },
     {
       "id": "appwrite",
@@ -480,7 +486,8 @@
       "status": "official",
       "sources": [
         "https://support.unity.com/hc/en-us/articles/360039815472-Who-is-eligible-for-the-Unity-Student-Plan"
-      ]
+      ],
+      "featured": 3
     },
     {
       "id": "clerk",
@@ -627,7 +634,8 @@
       "value": "Not stated",
       "claim": "Sign up from the Free Edition page.",
       "notes": "Personal use only. Compute is smaller and fair-use limits apply.",
-      "status": "official"
+      "status": "official",
+      "featured": 5
     },
     {
       "id": "unreal",
@@ -675,7 +683,8 @@
         "https://docs.github.com/en/site-policy/other-site-policies/github-and-trade-controls"
       ],
       "top": 3,
-      "top_reason": "AI coding help included with the GitHub pack."
+      "top_reason": "AI coding help included with the GitHub pack.",
+      "featured": 1
     },
     {
       "id": "camber",
@@ -759,7 +768,8 @@
       "value": "$10/month in credits",
       "claim": "Apply on the page, sign in with GitHub and give your university email.",
       "notes": "Credits only work with one model. If your domain is missing, Zed points you to JetBrains' open list of university domains. Drops to the free plan after 12 months.",
-      "status": "official"
+      "status": "official",
+      "featured": 4
     },
     {
       "id": "colab",
@@ -780,7 +790,8 @@
       "value": "Not stated",
       "claim": "Read the FAQ, then open Colab.",
       "notes": "GPU access isn't guaranteed. Free notebooks run for at most 12 hours.",
-      "status": "official"
+      "status": "official",
+      "featured": 3
     },
     {
       "id": "ai-studio",
@@ -827,7 +838,8 @@
       "notes": "Changing the email on your account revokes your status. AI tools are for higher education and bootcamp users only.",
       "status": "official",
       "top": 4,
-      "top_reason": "The Professional plan free, if your region is covered."
+      "top_reason": "The Professional plan free, if your region is covered.",
+      "featured": 1
     },
     {
       "id": "lucid",
@@ -848,7 +860,8 @@
       "value": "Not stated",
       "claim": "Sign up with your school-issued email and choose \"Student\" on first login.",
       "notes": "Pick \"Student\" when you first log in. There's a help form if the plan doesn't appear.",
-      "status": "official"
+      "status": "official",
+      "featured": 4
     },
     {
       "id": "sketch",
@@ -915,7 +928,8 @@
       "value": "Not stated",
       "claim": "Apply on the Lumion Student page and confirm your identity and student status.",
       "notes": "Windows only, needs a strong GPU and 105 GB of disk. Renders carry a small watermark.",
-      "status": "official"
+      "status": "official",
+      "featured": 6
     },
     {
       "id": "icons8",
@@ -957,7 +971,8 @@
       "value": "Not stated",
       "claim": "Download it from the Affinity site.",
       "notes": "The AI tools inside Affinity need a paid Canva plan.",
-      "status": "official"
+      "status": "official",
+      "featured": 2
     },
     {
       "id": "houdini",
@@ -999,7 +1014,8 @@
       "value": "Not stated",
       "claim": "Apply from Graphisoft's education page.",
       "notes": "Files carry an \"Educational\" watermark that can't be removed.",
-      "status": "official"
+      "status": "official",
+      "featured": 5
     },
     {
       "id": "solidworks",
@@ -1041,7 +1057,8 @@
       "value": "Not stated",
       "claim": "Sign in to Ansys ID with your school email and full legal name, then fill in the eligibility form.",
       "notes": "Windows 10 or 11. The current built-in license runs until 31 March 2027. Educational use only.",
-      "status": "official"
+      "status": "official",
+      "featured": 2
     },
     {
       "id": "shapr3d",
@@ -1128,7 +1145,8 @@
       "status": "official",
       "sources": [
         "https://education.github.com/pack"
-      ]
+      ],
+      "featured": 1
     },
     {
       "id": "office365",
@@ -1149,7 +1167,8 @@
       "value": "Not stated",
       "claim": "Enter your school email on Microsoft's education page.",
       "notes": "This is the web-based tier; the full desktop apps come with the paid A3 plan. If your school has to be verified, it can take up to a month.",
-      "status": "official"
+      "status": "official",
+      "featured": 2
     },
     {
       "id": "autodesk",
@@ -1174,7 +1193,8 @@
       "sources": [
         "https://www.autodesk.com/support/account/education/onboarding/confirm-eligibility",
         "https://www.autodesk.com/products/fusion-360/students-teachers-educators"
-      ]
+      ],
+      "featured": 1
     },
     {
       "id": "tableau",
@@ -1215,7 +1235,8 @@
       "value": "Not stated",
       "claim": "Open the GitHub Student Developer Pack page, find this offer and follow its link to activate.",
       "notes": "Plan where your passwords go before the two years end.",
-      "status": "official"
+      "status": "official",
+      "featured": 3
     },
     {
       "id": "jmp",
@@ -1239,7 +1260,8 @@
       "status": "official",
       "sources": [
         "https://www.jmp.com/en/academic/jmp-student-edition/faq"
-      ]
+      ],
+      "featured": 6
     },
     {
       "id": "sas",
@@ -1284,7 +1306,8 @@
       "status": "official",
       "sources": [
         "https://www.zotero.org/storage"
-      ]
+      ],
+      "featured": 3
     },
     {
       "id": "overleaf",
@@ -1305,7 +1328,8 @@
       "value": "Not stated",
       "claim": "Sign up for a free Overleaf account.",
       "notes": "The free plan allows one collaborator per project.",
-      "status": "official"
+      "status": "official",
+      "featured": 4
     },
     {
       "id": "obsidian",
@@ -1353,7 +1377,8 @@
       "notes": "At least 7 hours a week. It runs in cohorts, and the site currently has an interest list for the next one.",
       "status": "official",
       "top": 5,
-      "top_reason": "A weekly section with a human leader, at no cost."
+      "top_reason": "A weekly section with a human leader, at no cost.",
+      "featured": 2
     },
     {
       "id": "gci",
@@ -1377,7 +1402,8 @@
       "notes": "Next cohort starts 7 April 2027 and applications open 3 February 2027. About 22 teaching hours plus homework and a final assignment.",
       "status": "official",
       "top": 6,
-      "top_reason": "Data science training open to students anywhere, with ID accepted in place of a school email."
+      "top_reason": "Data science training open to students anywhere, with ID accepted in place of a school email.",
+      "featured": 3
     },
     {
       "id": "aspire",
@@ -1427,7 +1453,8 @@
         "https://cs50.harvard.edu/x/faqs/"
       ],
       "top": 8,
-      "top_reason": "Harvard's intro to computer science. Start today, no application."
+      "top_reason": "Harvard's intro to computer science. Start today, no application.",
+      "featured": 1
     },
     {
       "id": "cs50p",
@@ -1514,7 +1541,8 @@
       "value": "Not stated",
       "claim": "Read the general info page, then start with part 0.",
       "notes": "The certificate doesn't need the exam. Free ECTS credits do.",
-      "status": "official"
+      "status": "official",
+      "featured": 4
     },
     {
       "id": "kaggle",
@@ -1640,7 +1668,8 @@
       "value": "Not stated",
       "claim": "Open the GitHub Student Developer Pack page, find this offer and follow its link to activate.",
       "notes": "Activate it close to when you plan to study.",
-      "status": "official"
+      "status": "official",
+      "featured": 6
     },
     {
       "id": "datacamp",
@@ -1777,7 +1806,8 @@
       "status": "official",
       "sources": [
         "https://cs50.harvard.edu/cybersecurity/"
-      ]
+      ],
+      "featured": 2
     },
     {
       "id": "ocw",
@@ -1888,7 +1918,8 @@
       "value": "Not stated",
       "claim": "Follow \"Explore free training and certifications\" on the Oracle University page.",
       "notes": "Oracle describes the Foundations level as free. Other training sits under its paid subscription.",
-      "status": "official"
+      "status": "official",
+      "featured": 5
     },
     {
       "id": "ms-learn",
@@ -2224,7 +2255,8 @@
         "https://developers.google.com/open-source/gsoc/help/student-stipends"
       ],
       "top": 9,
-      "top_reason": "Paid open source work from home."
+      "top_reason": "Paid open source work from home.",
+      "featured": 1
     },
     {
       "id": "outreachy",
@@ -2245,7 +2277,8 @@
       "value": "$7,000 stipend",
       "claim": "Read the applicant guide and apply when a round opens.",
       "notes": "30 hours a week. University students need 42 days in a row free of classes and exams, and Northern Hemisphere students can only do the May–August round.",
-      "status": "official"
+      "status": "official",
+      "featured": 2
     },
     {
       "id": "mlh",
@@ -2271,7 +2304,8 @@
         "https://hackp.ac/fellowship-faq"
       ],
       "top": 10,
-      "top_reason": "An internship alternative open to most countries."
+      "top_reason": "An internship alternative open to most countries.",
+      "featured": 3
     },
     {
       "id": "lfx",
@@ -2296,7 +2330,8 @@
       "sources": [
         "https://app.lfx.dev/docs/mentorship/become-a-mentee",
         "https://app.lfx.dev/docs/mentorship/faq"
-      ]
+      ],
+      "featured": 4
     },
     {
       "id": "claude-campus",
@@ -2428,7 +2463,8 @@
       "value": "Not stated",
       "claim": "Apply directly to each programme, usually between October and January.",
       "notes": "Scholarships cover participation costs and contribute to travel, visa and living costs. They're awarded to the best-ranked students.",
-      "status": "official"
+      "status": "official",
+      "featured": 5
     },
     {
       "id": "dot-tech",
@@ -2806,7 +2842,8 @@
       "value": "Not stated",
       "claim": "Sign up with your academic email. If you aren't upgraded, email academic@shodan.io from that address.",
       "notes": "Shodan searches internet-connected devices. Academic accounts can't download data through the website.",
-      "status": "official"
+      "status": "official",
+      "featured": 5
     },
     {
       "id": "firecrawl",
@@ -3038,7 +3075,8 @@
       "value": "Not stated",
       "claim": "Apply through the form on Altium's Student Lab page.",
       "notes": "Renew a day or two after the license expires.",
-      "status": "official"
+      "status": "official",
+      "featured": 4
     },
     {
       "id": "cst-le",
@@ -3164,7 +3202,8 @@
       "value": "Not stated",
       "claim": "Join the Student Program on iLovePDF's education page.",
       "notes": "Merging, compressing and converting PDFs without the free-tier limits.",
-      "status": "official"
+      "status": "official",
+      "featured": 6
     },
     {
       "id": "craft",
@@ -3329,7 +3368,8 @@
       "value": "Not stated",
       "claim": "Create a free account on the Web Security Academy site.",
       "notes": "Everything in the Academy is free. An account tracks your progress.",
-      "status": "official"
+      "status": "official",
+      "featured": 1
     },
     {
       "id": "pwn-college",
@@ -3349,7 +3389,8 @@
       "value": "Not stated",
       "claim": "Sign up on pwn.college and start in the dojo.",
       "notes": "Part of ASU's own cybersecurity curriculum.",
-      "status": "official"
+      "status": "official",
+      "featured": 4
     },
     {
       "id": "burp-community",
@@ -3369,7 +3410,8 @@
       "value": "Not stated",
       "claim": "Download Community Edition from PortSwigger's site.",
       "notes": "Automated scanning and other Pro features need the paid Professional edition.",
-      "status": "official"
+      "status": "official",
+      "featured": 6
     },
     {
       "id": "astra",
@@ -3456,7 +3498,8 @@
       "status": "official",
       "sources": [
         "https://www.kaggle.com/docs/notebooks"
-      ]
+      ],
+      "featured": 2
     },
     {
       "id": "hf-zerogpu",
@@ -3666,7 +3709,8 @@
       "value": "Not stated",
       "claim": "Download it from blender.org.",
       "notes": "Released under the GPL. You can use it for any purpose, including commercial work.",
-      "status": "official"
+      "status": "official",
+      "featured": 5
     },
     {
       "id": "davinci",
@@ -3687,7 +3731,8 @@
       "value": "Not stated",
       "claim": "Choose Free Download on the DaVinci Resolve page.",
       "notes": "Handles up to Ultra HD at 60 fps. The AI tools need the paid Studio version.",
-      "status": "official"
+      "status": "official",
+      "featured": 3
     },
     {
       "id": "cavalry",
@@ -3708,7 +3753,8 @@
       "value": "Not stated",
       "claim": "Download it from the Cavalry site.",
       "notes": "macOS and Windows only. Exports Lottie.",
-      "status": "official"
+      "status": "official",
+      "featured": 6
     },
     {
       "id": "krita",
@@ -4030,7 +4076,8 @@
       "value": "Not stated",
       "claim": "Search on semanticscholar.org.",
       "notes": "Indexes papers from publisher partnerships and other sources.",
-      "status": "official"
+      "status": "official",
+      "featured": 5
     },
     {
       "id": "connected-papers",
@@ -4282,7 +4329,8 @@
       "value": "Not stated",
       "claim": "Open any lesson. No account is needed.",
       "notes": "A free account, for ages 18+, adds the Learning hub activities.",
-      "status": "official"
+      "status": "official",
+      "featured": 1
     },
     {
       "id": "dw-german",
@@ -4302,7 +4350,8 @@
       "value": "Not stated",
       "claim": "Pick a course for your level on DW's site.",
       "notes": "Also has news and music for learners.",
-      "status": "official"
+      "status": "official",
+      "featured": 2
     },
     {
       "id": "language-transfer",
@@ -4325,7 +4374,8 @@
       "status": "official",
       "sources": [
         "https://www.languagetransfer.org/courses"
-      ]
+      ],
+      "featured": 3
     },
     {
       "id": "duolingo",
@@ -4345,7 +4395,8 @@
       "value": "Not stated",
       "claim": "Create a free Duolingo account.",
       "notes": "The free version shows ads. Paid plans are optional.",
-      "status": "official"
+      "status": "official",
+      "featured": 4
     },
     {
       "id": "anki",
@@ -4365,7 +4416,8 @@
       "value": "Not stated",
       "claim": "Download Anki from ankiweb.net.",
       "notes": "Syncing is free. The iOS app, AnkiMobile, is paid.",
-      "status": "official"
+      "status": "official",
+      "featured": 5
     },
     {
       "id": "space-apps",
@@ -4386,7 +4438,8 @@
       "value": "Not stated",
       "claim": "Register when the next edition opens and join a local or virtual event.",
       "notes": "Held once a year. The 2026 edition ran 14–15 November. If anyone asks you to pay, NASA says not to.",
-      "status": "official"
+      "status": "official",
+      "featured": 6
     },
     {
       "id": "mlh-events",
@@ -4457,7 +4510,8 @@
       "status": "official",
       "sources": [
         "https://subscribenow.economist.com/student"
-      ]
+      ],
+      "featured": 2
     },
     {
       "id": "ft",
@@ -4480,7 +4534,8 @@
       "status": "official",
       "sources": [
         "https://help.ft.com/faq/personal-subscriptions/is-there-a-student-subscription/"
-      ]
+      ],
+      "featured": 1
     },
     {
       "id": "spotify",
@@ -4500,7 +4555,8 @@
       "value": "Not stated",
       "claim": "Open Spotify's student page for your country and verify through SheerID.",
       "notes": "Reverify every 12 months. Your account country must match where you study.",
-      "status": "official"
+      "status": "official",
+      "featured": 3
     },
     {
       "id": "youtube-premium",
@@ -4520,7 +4576,8 @@
       "value": "Not stated",
       "claim": "Open the student plan page and look up your school in the SheerID form.",
       "notes": "Reverify every year.",
-      "status": "official"
+      "status": "official",
+      "featured": 4
     },
     {
       "id": "apple-music",
@@ -4540,24 +4597,31 @@
       "value": "Not stated",
       "claim": "In the Music app, choose the trial offer, then Student, and verify.",
       "notes": "Apple asks you to reverify your student status.",
-      "status": "official"
+      "status": "official",
+      "featured": 5
     }
   ],
   "left_out": [
     {
       "name": "Coursera financial aid",
       "url": "https://www.coursera.support/s/article/learner-000001455",
-      "why": "Aid now only lowers the price and can't cover the full cost."
+      "why": "Aid now only lowers the price and can't cover the full cost.",
+      "claim": "Coursera financial aid can cover the full cost of a course.",
+      "myth": 3
     },
     {
       "name": "Google AI Pro free student year",
       "url": "https://support.google.com/googleone/answer/17422238?hl=en",
-      "why": "The free 12-month trial is US only. Other countries get a paid bundle, and every offer needs a payment method."
+      "why": "The free 12-month trial is US only. Other countries get a paid bundle, and every offer needs a payment method.",
+      "claim": "Any student can get a free year of Google AI Pro.",
+      "myth": 1
     },
     {
       "name": "ElevenLabs for Students",
       "url": "https://elevenlabs.io/blog/introducing-elevenlabs-for-students",
-      "why": "Launched for the US, Canada, EU27, Australia and the UK only."
+      "why": "Launched for the US, Canada, EU27, Australia and the UK only.",
+      "claim": "ElevenLabs for Students is open worldwide.",
+      "myth": 13
     },
     {
       "name": "Kiro Students",
@@ -4572,12 +4636,16 @@
     {
       "name": "Cursor",
       "url": "https://cursor.com/students",
-      "why": "No standing student discount, only promotions at events."
+      "why": "No standing student discount, only promotions at events.",
+      "claim": "Cursor has a student discount you can apply for.",
+      "myth": 6
     },
     {
       "name": "Miro Education",
       "url": "https://help.miro.com/hc/en-us/articles/360017730473",
-      "why": "Not accepting new requests."
+      "why": "Not accepting new requests.",
+      "claim": "Students can apply for Miro Education.",
+      "myth": 11
     },
     {
       "name": "Framer for students",
@@ -4587,42 +4655,58 @@
     {
       "name": "Canva Education",
       "url": "https://www.canva.com/education/eligibility-guidelines",
-      "why": "For K-12 teachers and schools. Colleges and universities aren't eligible."
+      "why": "For K-12 teachers and schools. Colleges and universities aren't eligible.",
+      "claim": "University students can get Canva Education.",
+      "myth": 5
     },
     {
       "name": "Google Cloud education credits",
       "url": "https://docs.cloud.google.com/billing/docs/how-to/edu-grants",
-      "why": "A faculty member applies and passes credits to students."
+      "why": "A faculty member applies and passes credits to students.",
+      "claim": "Students can apply for Google Cloud education credits themselves.",
+      "myth": 14
     },
     {
       "name": "Imagine Cup",
       "url": "https://imaginecup.microsoft.com/support/faq",
-      "why": "The 2027 edition requires a registered startup."
+      "why": "The 2027 edition requires a registered startup.",
+      "claim": "Imagine Cup is open to ordinary student teams.",
+      "myth": 15
     },
     {
       "name": "Coursera audit mode",
       "url": "https://blog.coursera.org/introducing-courseras-new-course-preview-experience/",
-      "why": "Replaced by a preview that only opens the first module of most courses."
+      "why": "Replaced by a preview that only opens the first module of most courses.",
+      "claim": "You can audit a full Coursera course for free.",
+      "myth": 4
     },
     {
       "name": "Cloudflare for Students",
       "url": "https://www.cloudflare.com/students/",
-      "why": "Only for students in the US with a .edu email."
+      "why": "Only for students in the US with a .edu email.",
+      "claim": "Any student can sign up for Cloudflare for Students.",
+      "myth": 8
     },
     {
       "name": "Postman Student Program",
       "url": "https://community.postman.com/t/important-update-regarding-your-postman-student-expert-course/89518",
-      "why": "Postman shut the program down and removed the Student Expert course."
+      "why": "Postman shut the program down and removed the Student Expert course.",
+      "claim": "You can still take Postman's Student Expert course.",
+      "myth": 10
     },
     {
       "name": "ISC2 free CC exam",
       "url": "https://www.isc2.org/landing/1mcc",
-      "why": "The One Million Certified in Cybersecurity program has closed to new enrollments."
+      "why": "The One Million Certified in Cybersecurity program has closed to new enrollments.",
+      "claim": "ISC2's Certified in Cybersecurity exam is free for new applicants.",
+      "myth": 7
     },
     {
       "name": "Oracle Cloud Free Tier",
       "url": "https://www.oracle.com/cloud/free/faq/",
-      "why": "Needs a credit card or a debit card that works like one. Virtual and prepaid cards are refused."
+      "why": "Needs a credit card or a debit card that works like one. Virtual and prepaid cards are refused.",
+      "claim": "You can open an Oracle Cloud Free Tier account with any card.",
+      "myth": 12
     },
     {
       "name": "Red Hat Academy",
@@ -4637,7 +4721,9 @@
     {
       "name": "OpenWHO certificates",
       "url": "https://openwho.org/faq",
-      "why": "The materials are still open, but OpenWHO no longer issues certificates."
+      "why": "The materials are still open, but OpenWHO no longer issues certificates.",
+      "claim": "OpenWHO courses come with a certificate.",
+      "myth": 16
     },
     {
       "name": "Beautiful.ai for Education",
@@ -4657,7 +4743,9 @@
     {
       "name": "Codex for university students",
       "url": "https://chatgpt.com/codex/students",
-      "why": "The $100 in credits is only for verified students in the US and Canada."
+      "why": "The $100 in credits is only for verified students in the US and Canada.",
+      "claim": "University students anywhere can get $100 in Codex credits.",
+      "myth": 9
     },
     {
       "name": "Alibaba Cloud for Students",
@@ -4672,12 +4760,16 @@
     {
       "name": "DigitalOcean student credit",
       "url": "https://github.com/orgs/community/discussions/201240",
-      "why": "DigitalOcean left the GitHub pack. The $200 credit ended on 31 July 2026."
+      "why": "DigitalOcean left the GitHub pack. The $200 credit ended on 31 July 2026.",
+      "claim": "The GitHub Student Developer Pack includes $200 of DigitalOcean credit.",
+      "myth": 2
     },
     {
       "name": "GitLab for Education",
       "url": "https://handbook.gitlab.com/handbook/marketing/developer-relations/programs/education-program/",
-      "why": "Only faculty or staff can apply. Students use their institution's license."
+      "why": "Only faculty or staff can apply. Students use their institution's license.",
+      "claim": "Students can apply for GitLab for Education on their own.",
+      "myth": 18
     },
     {
       "name": "Hugging Face Academia Hub",
@@ -4687,7 +4779,9 @@
     {
       "name": "Replit student discount",
       "url": "https://replit.com/edu/students",
-      "why": "The 50% off Core is offered with a .edu email."
+      "why": "The 50% off Core is offered with a .edu email.",
+      "claim": "Any student can get 50% off Replit Core.",
+      "myth": 17
     },
     {
       "name": "Wispr Flow for Students",

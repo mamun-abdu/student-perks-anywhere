@@ -24,7 +24,7 @@ No referral links, coupon sites or ways around eligibility checks.
 
 Everything comes from `data/perks.json`. Don't edit the generated parts of the README by hand.
 
-1. Add or change an entry in `data/perks.json`. Copying a similar one is the easiest start. Keep each pull request to one entry.
+1. Add or change an entry in `data/perks.json`. Copying a similar one is the easiest start. Keep each pull request to one entry, and leave out the `top`, `top_reason` and `featured` fields when copying.
 2. Write `"Not stated"` for anything the official page doesn't cover. That includes `value`: only fill it in if the provider gives a figure.
 3. Set the fields the website filters on:
    - `section` and, where that section has subsections, `sub`. The ids are listed at the top of the file
@@ -53,4 +53,4 @@ python3 scripts/perks.py site
 python3 -m http.server -d _site
 ```
 
-Filters live in the URL, so a link like `?cat=ai/ml&price=free` opens the same view for anyone.
+Filters live in the URL, so a link like `?cat=ai/ml&price=free` opens the same view for anyone. Each category also has its own page, such as `/ai/`, with its own link preview. The images in `docs/share` are made separately, so mention it in your pull request if a change affects one.
