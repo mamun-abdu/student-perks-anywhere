@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Student Perks Anywhere</title>
-<meta name="description" content="Student perks, free courses and fellowships you can apply for from outside the US. Each entry lists who qualifies, the proof needed and whether you need a card.">
+<meta name="description" content="$total student perks, free courses and fellowships open to students outside the US. Each entry lists who qualifies, the proof needed and whether you need a card.">
 <link rel="canonical" href="$home">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Student Perks Anywhere">
 <meta property="og:title" content="Student Perks Anywhere">
-<meta property="og:description" content="Student perks, free courses and fellowships you can apply for from outside the US. Each entry lists who qualifies, the proof needed and whether you need a card.">
+<meta property="og:description" content="$total student perks, free courses and fellowships open to students outside the US. Each entry lists who qualifies, the proof needed and whether you need a card.">
 <meta property="og:url" content="$home">
 <meta property="og:image" content="${home}social-preview.png">
 <meta property="og:image:width" content="1280">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Student Perks Anywhere: free tools and courses for students outside the US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Student Perks Anywhere">
-<meta name="twitter:description" content="Student perks, free courses and fellowships you can apply for from outside the US. Each entry lists who qualifies, the proof needed and whether you need a card.">
+<meta name="twitter:description" content="$total student perks, free courses and fellowships open to students outside the US. Each entry lists who qualifies, the proof needed and whether you need a card.">
 <meta name="twitter:image" content="${home}social-preview.png">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -42,7 +42,7 @@
   <section class="intro">
     <div>
       <h1>Student perks, with the fine print first</h1>
-      <p>Free tools, courses and fellowships for students in any country, with the conditions up front: who qualifies, what proof you need, and whether you need a card. Written for students without a .edu email or a US card.</p>
+      <p>Free tools, discounts, courses and fellowships open to students outside the US. See who qualifies, what proof you need and whether a card is required before you apply.</p>
     </div>
     <dl class="stats">
       <div><dt>Entries</dt><dd>$total</dd></div>
@@ -58,6 +58,7 @@
       <button type="button" id="toggle" aria-expanded="false" aria-controls="more">Filters</button>
       <div id="more">
         <label class="field"><span>Category</span><select name="cat"><option value="">Any</option>$cats</select></label>
+        <label class="field"><span>Price</span><select name="price"><option value="">Any</option>$prices</select></label>
         <label class="field"><span>Proof needed</span><select name="proof"><option value="">Any</option>$proofs</select></label>
         <label class="field"><span>Payment card</span><select name="card"><option value="">Any</option>$cards</select></label>
         <label class="field"><span>Difficulty</span><select name="level"><option value="">Any</option>$levels</select></label>
@@ -88,7 +89,7 @@ $entries
 
   <section id="left-out">
     <h2>Left out, and why <span>$leftcount</span></h2>
-    <p>Offers that other lists recommend but that are closed, limited to a few countries, or need a .edu email. Checked in $checked.</p>
+    <p>Offers that other lists recommend but that have ended, are limited to a few countries, need a .edu email, or can't be claimed by individual students. Checked in $checked.</p>
     <ul>
 $left
     </ul>
@@ -99,7 +100,6 @@ $left
     <p>Broader lists worth browsing. They don't all check country rules, so confirm on the provider's page.</p>
     <ul>
       <li><a href="https://www.studentoffers.co/">StudentOffers.co</a><span>A large searchable directory of student offers. Many entries here were first spotted there.</span></li>
-      <li><a href="https://education.github.com/pack">GitHub Student Developer Pack</a><span>The official partner list behind the GitHub pack entries.</span></li>
       <li><a href="https://github.com/AchoArnold/discount-for-student-dev">discount-for-student-dev</a><span>A long-running list of developer discounts for students, by AchoArnold.</span></li>
       <li><a href="https://github.com/ShreyamMaity/student-offers">student-offers</a><span>Student offers beyond developer tools, including shopping and travel, by ShreyamMaity.</span></li>
       <li><a href="https://github.com/lusfern/awesome-education">awesome-education</a><span>Education discounts for students, educators and researchers, by lusfern.</span></li>
@@ -108,7 +108,7 @@ $left
 </main>
 <footer class="wrap">
   <p>Offers change, so check the official page before you plan around one. Tried something? <a href="$repo/issues/new?template=report.yml">Report whether it worked in your country.</a></p>
-  <p><a href="perks.json">Data (JSON)</a> · <a href="$repo/issues/new?template=suggest.yml">Suggest an entry</a> · <a href="$repo/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="$repo">Star on GitHub</a> · CC0. Not affiliated with any provider listed.</p>
+  <p><a href="perks.json">Data (JSON)</a> · <a href="$repo/issues/new?template=suggest.yml">Suggest an entry</a> · <a href="$repo/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="$repo">Star on GitHub</a> · <a href="$repo/blob/main/LICENSE">CC0</a>. Not affiliated with any provider listed.</p>
 </footer>
 </body>
 </html>

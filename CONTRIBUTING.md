@@ -27,10 +27,12 @@ Everything comes from `data/perks.json`. Don't edit the generated parts of the R
 1. Add or change an entry in `data/perks.json`. Copying a similar one is the easiest start. Keep each pull request to one entry.
 2. Write `"Not stated"` for anything the official page doesn't cover. That includes `value`: only fill it in if the provider gives a figure.
 3. Set the fields the website filters on:
-   - `proof_types`: one or more of `none`, `email`, `id` (documents or a check like SheerID), `edu`, `github`, `application`, `unknown`
+   - `section` and, where that section has subsections, `sub`. The ids are listed at the top of the file
+   - `price`: `free` or `discount`
+   - `proof_types`: one or more of `none`, `email`, `id` (documents or a check like SheerID), `github`, `application`, `unknown`
    - `card_required`: `no`, `yes` or `unknown`
    - `difficulty`: `easy` (sign up and start), `medium` (verification or a cohort) or `hard` (competitive selection)
-4. Keep `claim` to one plain sentence.
+4. Keep `claim` to one plain sentence, and don't start `get` with the entry's name. Order in the file doesn't matter: the script sorts entries.
 5. Set `"status": "official"`. It means the entry matches the provider's own page as of the date in `checked`.
 6. Rebuild and check:
 
@@ -51,4 +53,4 @@ python3 scripts/perks.py site
 python3 -m http.server -d _site
 ```
 
-Filters live in the URL, so a link like `?cat=ai&card=no` opens the same view for anyone.
+Filters live in the URL, so a link like `?cat=ai/ml&price=free` opens the same view for anyone.

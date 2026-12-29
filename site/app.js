@@ -1,19 +1,22 @@
 const $ = (s) => document.querySelector(s);
 const form = $("#filters"), list = $("#list"), empty = $("#empty"), toggle = $("#toggle");
-const keys = ["q", "cat", "proof", "card", "level", "sort"];
-const selects = ["cat", "proof", "card", "level"];
+const keys = ["q", "cat", "price", "proof", "card", "level", "sort"];
+const selects = ["cat", "price", "proof", "card", "level"];
 const rank = { easy: 0, medium: 1, hard: 2 };
+const group = (d) => (d.sub ? d.cat + "/" + d.sub : d.cat);
 const cats = [...form.elements.cat.options].map((o) => o.value);
+const price = { free: 0, discount: 1 };
 const items = [...list.children].map((el) => ({
   el, d: el.dataset, i: +el.dataset.i,
   name: el.querySelector("h3").textContent,
-  text: el.textContent.toLowerCase(),
+  text: (el.dataset.find + " " + [...el.querySelectorAll("h3,p,dd")].map((n) => n.textContent).join(" ")).toLowerCase(),
 }));
 const sorts = {
   "": (a, b) => a.i - b.i,
-  az: (a, b) => a.name.localeCompare(b.name),
+  az: (a, b) => a.name.replace(/^\./, "").localeCompare(b.name.replace(/^\./, "")),
   easy: (a, b) => rank[a.d.level] - rank[b.d.level] || a.i - b.i,
-  cat: (a, b) => cats.indexOf(a.d.cat) - cats.indexOf(b.d.cat) || a.i - b.i,
+  cat: (a, b) => cats.indexOf(group(a.d)) - cats.indexOf(group(b.d)) ||
+    price[a.d.price] - price[b.d.price] || a.name.localeCompare(b.name),
 };
 
 function read() {
@@ -25,24 +28,27 @@ function read() {
   return s;
 }
 
+let sorted = "";
+
 function apply() {
   const s = read();
   const words = s.q.toLowerCase().split(/\s+/).filter(Boolean);
   let n = 0;
-  for (const it of [...items].sort(sorts[s.sort] || sorts[""])) {
+  if (s.sort !== sorted) {
+    list.append(...[...items].sort(sorts[s.sort] || sorts[""]).map((it) => it.el));
+    sorted = s.sort;
+  }
+  for (const it of items) {
     const d = it.d;
-    const ok = (!s.cat || d.cat === s.cat) && (!s.proof || d.proof.split(" ").includes(s.proof)) &&
+    const ok = (!s.cat || d.cat === s.cat || group(d) === s.cat) && (!s.price || d.price === s.price) && (!s.proof || d.proof.split(" ").includes(s.proof)) &&
       (!s.card || d.card === s.card) && (!s.level || d.level === s.level) &&
       words.every((w) => it.text.includes(w));
     it.el.hidden = !ok;
     if (ok) n++;
-    list.append(it.el);
   }
   $("#count").textContent = n === items.length ? n + " entries" : n + " of " + items.length + " entries";
   empty.hidden = n > 0;
-  empty.textContent = s.proof === "edu"
-    ? "Nothing here is limited to .edu addresses. That's the point of the list."
-    : "No entries match. Try removing a filter.";
+  empty.textContent = "No entries match. Try a shorter search or clear the filters.";
   const active = selects.filter((k) => s[k]).length;
   toggle.textContent = active ? "Filters (" + active + ")" : "Filters";
   const params = new URLSearchParams(keys.filter((k) => s[k]).map((k) => [k, s[k]])).toString();
