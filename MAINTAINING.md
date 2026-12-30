@@ -47,3 +47,13 @@ git add data/perks.json README.md
 git commit -m "docs: update student perks"
 git push
 ```
+
+## Images
+
+The images in `docs/` don't contain offer counts or specific offers. You don't need to change them when adding or removing entries; the counts in the README and on the website come from `data/perks.json`. If you add a category, add its title and description to `CATEGORIES` in `scripts/images.py` and render its images with Chrome or Chromium, Node.js 22 or later and Pillow. For example, for a category with the id `books`:
+
+```sh
+python3 scripts/images.py share/books.png share/og/books.png
+```
+
+Run `python3 scripts/images.py` with no arguments to render every image.

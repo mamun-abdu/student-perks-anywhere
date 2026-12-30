@@ -1,4 +1,4 @@
-<a href="https://mamun-abdu.github.io/student-perks-anywhere/"><img src="docs/banner.png" alt="Student Perks Anywhere" width="100%"></a>
+<a href="https://mamun-abdu.github.io/student-perks-anywhere/"><img src="docs/banner.png" alt="Student Perks Anywhere: free tools, software and courses for students. Check eligibility before you apply." width="100%"></a>
 
 # Student Perks Anywhere
 
@@ -16,7 +16,7 @@
 
 <p><strong>Start here</strong></p>
 
-Ten picks that suit most students.
+10 picks that suit most students.
 
 - [GitHub Student Developer Pack](https://mamun-abdu.github.io/student-perks-anywhere/#github-pack) - One approval unlocks dozens of the offers below.
 - [Azure for Students](https://mamun-abdu.github.io/student-perks-anywhere/#azure) - \$100 of cloud credit without a card.
@@ -467,7 +467,7 @@ Many student offers are US only, .edu only or tied to a credit card. Every entry
 
 Quick filters: [free with no proof](https://mamun-abdu.github.io/student-perks-anywhere/?price=free&proof=none) · [no card](https://mamun-abdu.github.io/student-perks-anywhere/?card=no) · [included in the GitHub pack](https://mamun-abdu.github.io/student-perks-anywhere/?proof=github) · [easiest first](https://mamun-abdu.github.io/student-perks-anywhere/?sort=easy)
 
-<p><a href="https://mamun-abdu.github.io/student-perks-anywhere/"><img src="docs/screenshot-desktop.png" alt="The website on a desktop, with filters beside the list" width="76%"></a> <a href="https://mamun-abdu.github.io/student-perks-anywhere/"><img src="docs/screenshot-mobile.png" alt="The website on a phone" width="22%"></a></p>
+<p><a href="https://mamun-abdu.github.io/student-perks-anywhere/"><img src="docs/screenshot-desktop.png" alt="Illustration of the website on a desktop, with filters beside the list" width="76%"></a> <a href="https://mamun-abdu.github.io/student-perks-anywhere/"><img src="docs/screenshot-mobile.png" alt="Illustration of the website on a phone" width="22%"></a></p>
 
 ## Getting verified without a .edu email
 
@@ -509,7 +509,7 @@ Broader lists worth browsing. They don't all check country rules, so confirm on 
 
 Each category has a 1080×1350 image in [docs/share](docs/share). You're free to repost them.
 
-<p><a href="docs/share/myths.png"><img src="docs/share/myths.png" alt="Share image: student offers that don't work the way people say" width="32%"></a> <a href="docs/share/dev.png"><img src="docs/share/dev.png" alt="Share image: developer and cloud" width="32%"></a> <a href="docs/share/learn.png"><img src="docs/share/learn.png" alt="Share image: courses and certificates" width="32%"></a></p>
+<p><a href="docs/share/myths.png"><img src="docs/share/myths.png" alt="Student Perks Anywhere: student offers that don't work the way people say" width="32%"></a> <a href="docs/share/dev.png"><img src="docs/share/dev.png" alt="Student Perks Anywhere: developer and cloud" width="32%"></a> <a href="docs/share/learn.png"><img src="docs/share/learn.png" alt="Student Perks Anywhere: courses and certificates" width="32%"></a></p>
 
 ## Contributing
 

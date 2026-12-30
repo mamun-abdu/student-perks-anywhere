@@ -2,14 +2,19 @@
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-30
+
 ### Added
 
 - A monthly link check that lists broken URLs in the workflow summary.
 - Separate fields for eligibility, proof and card requirements in the suggestion form.
 - A maintenance guide in [MAINTAINING.md](MAINTAINING.md).
+- A script for rendering the images, `scripts/images.py`.
 
 ### Changed
 
+- The banner, social preview, share images and website previews no longer show counts, dates or specific offers, so they stay the same when entries change. The banner is now a double-resolution image.
+- The README's "Start here" count and the website's search and sharing descriptions are generated from the data.
 - Link checks now run monthly instead of on every push and pull request, so an external site going down doesn't block unrelated changes.
 
 ## [1.1.0] - 2026-12-30
@@ -39,5 +44,7 @@
 - Unit tests and linting in CI.
 
 [1.0.0]: https://github.com/mamun-abdu/student-perks-anywhere/releases/tag/v1.0.0
+
+[1.1.1]: https://github.com/mamun-abdu/student-perks-anywhere/releases/tag/v1.1.1
 
 [1.1.0]: https://github.com/mamun-abdu/student-perks-anywhere/releases/tag/v1.1.0

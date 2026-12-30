@@ -109,6 +109,10 @@ def domain(url):
     return urlparse(url).netloc.removeprefix("www.")
 
 
+def entry_word(n):
+    return "entry" if n == 1 else "entries"
+
+
 def alpha(name):
     return name.lower().lstrip(".")
 
@@ -220,8 +224,17 @@ def groups(data, s):
 
 def render(data):
     perks = data["perks"]
-    out = ["<p><strong>Start here</strong></p>", "", "Ten picks that suit most students.", ""]
-    for p in sorted((p for p in perks if "top" in p), key=lambda p: p["top"]):
+    picks = sorted((p for p in perks if "top" in p), key=lambda p: p["top"])
+    out = []
+    if picks:
+        pick_word = "pick that suits" if len(picks) == 1 else "picks that suit"
+        out += [
+            "<p><strong>Start here</strong></p>",
+            "",
+            f"{len(picks)} {pick_word} most students.",
+            "",
+        ]
+    for p in picks:
         out.append(f"- [{p['name']}]({HOME}#{p['id']}) - {md(p['top_reason'])}")
     out += ["", "## Contents", ""]
     for s in data["sections"]:
@@ -265,7 +278,7 @@ def render(data):
         out += [
             f"## {s['title']}",
             "",
-            f"{n} entries. [Open on the website]({HOME}{s['id']}/) · [Share image](docs/share/{s['id']}.png) · "
+            f"{n} {entry_word(n)}. [Open on the website]({HOME}{s['id']}/) · [Share image](docs/share/{s['id']}.png) · "
             f"[Suggest an offer]({suggest_url(s['title'])})",
             "",
         ]
@@ -286,12 +299,15 @@ def render(data):
         f"or see all {len(data['left_out'])} under [Left out, and why](#left-out-and-why).",
         "",
     ]
-    out += (
-        myths[:8]
-        + ["", "<details>", f"<summary>Show {len(myths) - 8} more</summary>", ""]
-        + myths[8:]
-    )
-    out += ["", "</details>", ""]
+    if len(myths) > 8:
+        out += (
+            myths[:8]
+            + ["", "<details>", f"<summary>Show {len(myths) - 8} more</summary>", ""]
+            + myths[8:]
+            + ["", "</details>", ""]
+        )
+    else:
+        out += myths + [""]
     out += [
         "## Left out, and why",
         "",
@@ -466,10 +482,11 @@ def site():
         **home,
         cat="",
         title="Student Perks Anywhere",
-        alt="Student Perks Anywhere: " + TAGLINE.lower(),
-        desc=f"{len(perks)} student perks, free courses and fellowships open to students outside the US. "
-        "Each entry lists who qualifies, the proof needed and whether you need a card.",
-        count=f"{len(perks)} entries",
+        alt="Student Perks Anywhere: free tools, software and courses for students, with clear eligibility rules.",
+        desc=f"{len(perks)} student perks in {len(data['sections'])} categories: free tools, software, "
+        "courses and fellowships open to students outside the US. "
+        "Each entry lists who is eligible, the proof needed and whether you need a card.",
+        count=f"{len(perks)} {entry_word(len(perks))}",
         suggest=e(suggest_url()),
         entries="\n".join(r for _, r in rows),
     )
@@ -491,11 +508,11 @@ def site():
             h1=e(s["title"]),
             lede=e(f"{names} and more. " + LEDE.split(". ", 1)[1]),
             title=e(f"{s['title']} | Student Perks Anywhere"),
-            alt=e(f"{s['title']}: student offers"),
+            alt=e(f"Student Perks Anywhere — {s['title']}"),
             desc=e(
                 f"{len(items)} student offers including {names}. Who qualifies, the proof needed and whether you need a card."
             ),
-            count=f"{len(items)} of {len(perks)} entries",
+            count=f"{len(items)} of {len(perks)} {entry_word(len(perks))}",
             suggest=e(suggest_url(s["title"])),
             entries="\n".join(
                 r if c == sid else r.replace("<li ", "<li hidden ", 1) for c, r in rows
@@ -522,9 +539,8 @@ def site():
         myths=myths,
         suggest=e(suggest_url()),
         title=e(MYTHS),
-        alt=e(MYTHS),
-        desc=f"{len(data['myths'])} student offers, including Google AI Pro, DigitalOcean and Coursera, "
-        "checked against the providers' own terms.",
+        alt=e("Student Perks Anywhere — " + MYTHS),
+        desc=f"{len(data['myths'])} commonly shared student offers, checked against the providers' own terms.",
     )
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'

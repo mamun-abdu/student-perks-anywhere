@@ -81,6 +81,30 @@ class GeneratorTest(unittest.TestCase):
                 page.count("<li hidden "), sum(p["section"] != path for p in data["perks"])
             )
 
+    def test_counts_follow_data(self):
+        data = perks.load()
+        removed = next(p for p in data["perks"] if "top" in p)
+        data["perks"].remove(removed)
+        picks = sum("top" in p for p in data["perks"])
+        word = "pick that suits" if picks == 1 else "picks that suit"
+        self.assertIn(f"{picks} {word} most students.", perks.render(data))
+        self.assertIn(f"all {len(data['perks'])} entries", perks.summary(data))
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            mock.patch.object(perks, "OUT", Path(tmp) / "out"),
+            mock.patch.object(perks, "load", return_value=data),
+        ):
+            with contextlib.redirect_stdout(io.StringIO()):
+                perks.site()
+            page = (perks.OUT / "index.html").read_text(encoding="utf-8")
+            prefix = f"{len(data['perks'])} student perks in {len(data['sections'])} categories"
+            for attr in [
+                'name="description"',
+                'property="og:description"',
+                'name="twitter:description"',
+            ]:
+                self.assertIn(f'<meta {attr} content="{prefix}', page)
+
 
 if __name__ == "__main__":
     unittest.main()
