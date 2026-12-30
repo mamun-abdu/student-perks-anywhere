@@ -519,4 +519,4 @@ If this list saved you some time, star the repo so other students can find it.
 
 ## Footnotes
 
-Generated from [data/perks.json](data/perks.json). Links are checked weekly. See the [changelog](CHANGELOG.md). The fonts in `site/fonts` keep their SIL Open Font License. Product names belong to their owners. This list isn't affiliated with any of them.
+Generated from [data/perks.json](data/perks.json). Links are checked monthly. See the [changelog](CHANGELOG.md) and the [maintenance guide](MAINTAINING.md). The fonts in `site/fonts` keep their SIL Open Font License. Product names belong to their owners. This list isn't affiliated with any of them.

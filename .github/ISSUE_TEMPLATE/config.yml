@@ -3,3 +3,6 @@ contact_links:
   - name: Search the list first
     url: https://mamun-abdu.github.io/student-perks-anywhere/
     about: Check whether an offer is already listed. For account or verification problems, contact the provider.
+  - name: Contributing guide
+    url: https://github.com/mamun-abdu/student-perks-anywhere/blob/main/CONTRIBUTING.md
+    about: How to change the list with a pull request.

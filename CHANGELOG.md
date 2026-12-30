@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- A monthly link check that lists broken URLs in the workflow summary.
+- Separate fields for eligibility, proof and card requirements in the suggestion form.
+- A maintenance guide in [MAINTAINING.md](MAINTAINING.md).
+
+### Changed
+
+- Link checks now run monthly instead of on every push and pull request, so an external site going down doesn't block unrelated changes.
+
 ## [1.1.0] - 2026-12-30
 
 ### Changed

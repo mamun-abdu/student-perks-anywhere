@@ -1,4 +1,4 @@
-name: Flag an outdated entry
+name: Report a broken or changed perk
 description: An offer changed, ended, or has a broken link.
 title: "[Outdated] "
 labels: ["outdated"]
@@ -6,18 +6,18 @@ body:
   - type: input
     id: perk
     attributes:
-      label: Which entry?
+      label: Which perk?
     validations:
       required: true
   - type: dropdown
     id: kind
     attributes:
-      label: What changed?
+      label: What happened?
       options:
+        - Broken link
         - The offer ended
         - Eligibility or proof changed
         - The offer itself changed
-        - Broken link
         - Other
     validations:
       required: true
@@ -30,4 +30,4 @@ body:
   - type: input
     id: url
     attributes:
-      label: Link to the updated terms (optional)
+      label: Corrected link or updated terms (optional)

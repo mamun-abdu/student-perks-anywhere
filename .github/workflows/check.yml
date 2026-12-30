@@ -4,8 +4,6 @@ on:
   push:
     branches: [main]
   pull_request:
-  schedule:
-    - cron: "17 3 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -24,8 +22,10 @@ jobs:
       - name: Tests
         run: python3 -m unittest discover -s tests
       - name: README matches data
-        run: python3 scripts/perks.py build --check
+        run: |
+          if ! python3 scripts/perks.py build --check; then
+            echo "::error file=README.md::README.md could not be verified against data/perks.json. Fix any data errors above, run python3 scripts/perks.py build, and commit README.md with your changes."
+            exit 1
+          fi
       - name: Website builds
         run: python3 scripts/perks.py site
-      - name: Links
-        run: python3 scripts/perks.py links

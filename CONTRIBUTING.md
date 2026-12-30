@@ -22,28 +22,26 @@ No referral links, coupon sites or ways around eligibility checks.
 
 ## Edit the data
 
-Everything comes from `data/perks.json`. Don't edit the generated parts of the README by hand.
+For listing changes, edit only `data/perks.json`, then regenerate the README. The website is built from the same file when changes reach `main`.
 
-1. Add or change an entry in `data/perks.json`. Copying a similar one is the easiest start. Keep each pull request to one entry, and leave out the `top`, `top_reason` and `featured` fields when copying.
-2. Write `"Not stated"` for anything the official page doesn't cover. That includes `value`: only fill it in if the provider gives a figure.
-3. Set the fields the website filters on:
-   - `section` and, where that section has subsections, `sub`. The ids are listed at the top of the file
+1. Add or change an entry. Copying a similar one is the easiest start. Use a unique `id` and one entry per pull request. Don't copy `top`, `top_reason`, `featured` or `sources` unless they apply to the new entry.
+2. Write `"Not stated"` for anything the official page doesn't cover, including `value`.
+3. Set the filter fields below. The section and subsection ids are listed near the top of the data file.
+   - `section`, and `sub` if the section has subsections
    - `price`: `free` or `discount`
-   - `proof_types`: one or more of `none`, `email`, `id` (documents or a check like SheerID), `github`, `application`, `unknown`
+   - `proof_types`: one or more of `none`, `email`, `id`, `github`, `application`, `unknown`
    - `card_required`: `no`, `yes` or `unknown`
    - `difficulty`: `easy` (sign up and start), `medium` (verification or a cohort) or `hard` (competitive selection)
-4. Keep `claim` to one plain sentence, and don't start `get` with the entry's name. Order in the file doesn't matter: the script sorts entries.
-5. Set `"status": "official"`. It means the entry matches the provider's own page as of the date in `checked`.
-6. Rebuild and check:
+4. Keep `claim` to one plain sentence and don't start `get` with the entry's name. The script handles sorting.
+5. Set `"status": "official"` after checking the provider's page.
+6. Run:
 
 ```sh
 python3 scripts/perks.py build
-python3 scripts/perks.py build --check
 python3 -m unittest discover -s tests
-python3 scripts/perks.py links
 ```
 
-The script and tests need only Python 3.10 or later. If you change the code, run `ruff check`, `ruff format` and `prettier --write site`.
+Commit `data/perks.json` together with the regenerated `README.md`. CI fails if the README is out of date. Both commands need only Python 3.10 or later. If you change the code, also run `ruff check`, `ruff format` and `prettier --write site`.
 
 ## Work on the website
 

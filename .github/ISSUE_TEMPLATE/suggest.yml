@@ -1,28 +1,61 @@
-name: Suggest an entry
-description: Suggest an offer that's missing from the list.
+name: Suggest a perk
+description: Suggest a student offer that's missing from the list.
 title: "[Add] "
 labels: ["suggestion"]
 body:
+  - type: markdown
+    attributes:
+      value: Use the provider's official page and write "Not stated" for anything it doesn't cover. This issue is public; don't include personal documents or codes.
   - type: input
     id: perk
     attributes:
-      label: Offer name
+      label: Name
+      placeholder: Figma for Education
     validations:
       required: true
   - type: input
     id: url
     attributes:
-      label: Official link
+      label: Link
       description: The provider's own page, ideally the terms or FAQ.
+    validations:
+      required: true
+  - type: textarea
+    id: get
+    attributes:
+      label: What you get
+      description: Include the length of the offer and any price.
+    validations:
+      required: true
+  - type: textarea
+    id: who
+    attributes:
+      label: Who's eligible
+      description: Mention any country, age or course restrictions.
+    validations:
+      required: true
+  - type: input
+    id: proof
+    attributes:
+      label: Proof needed
+      placeholder: School email, student ID, SheerID, or Not stated
+    validations:
+      required: true
+  - type: dropdown
+    id: card
+    attributes:
+      label: Card required?
+      options:
+        - "No"
+        - "Yes"
+        - Not stated
+      default: 2
     validations:
       required: true
   - type: textarea
     id: details
     attributes:
-      label: What do you get, and who qualifies?
-      description: Include the proof needed and whether a card is required, if you know.
-    validations:
-      required: true
+      label: Additional details (optional)
   - type: dropdown
     id: affiliation
     attributes:
