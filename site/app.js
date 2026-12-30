@@ -18,6 +18,13 @@ theme.addEventListener("click", () => {
   label();
 });
 
+const bar = $(".searchbar");
+if (bar) {
+  const fit = () => root.style.setProperty("--bar-h", bar.offsetHeight + "px");
+  fit();
+  new ResizeObserver(fit).observe(bar);
+}
+
 const form = $("#filters");
 if (form) initList();
 
@@ -42,6 +49,7 @@ function initList() {
     d: el.dataset,
     i: +el.dataset.i,
     name: el.querySelector("h3").textContent,
+    tags: [...el.querySelectorAll(".meta span")].map((s) => s.textContent.trim()),
     get text() {
       return (this.t ||= (
         el.dataset.find +
@@ -62,6 +70,21 @@ function initList() {
   let sorted = "",
     shown = [],
     limit = 30;
+  const wide = matchMedia("(min-width: 1024px)");
+  const viewButtons = [...document.querySelectorAll(".view button")];
+  const tablewrap = $("#tablewrap"),
+    tbody = $("#table tbody");
+  const cols = {
+    name: (it) => it.name,
+    cat: (it) => it.el.querySelector(".where span").textContent,
+    get: (it) => it.el.querySelector(".get").textContent,
+    proof: (it) => it.tags[1],
+    card: (it) => it.tags[2],
+    level: (it) => rank[it.d.level],
+  };
+  let view = "list",
+    col = "",
+    dir = 1;
   const start = document.body.dataset.cat,
     hero = $(".hero-copy"),
     heroHtml = hero.innerHTML,
@@ -97,11 +120,24 @@ function initList() {
       else if (!it.el.hidden) it.el.hidden = true;
     }
     if (sorted) shown.sort(sorts[sorted]);
+    const table = view === "table" && wide.matches;
+    if (table && col) {
+      const key = cols[col];
+      shown.sort((a, b) => {
+        const x = key(a),
+          y = key(b);
+        return (typeof x === "number" ? x - y : x.localeCompare(y)) * dir || a.i - b.i;
+      });
+    }
     shown.forEach((it, k) => {
-      if (it.el.hidden !== k >= limit) it.el.hidden = k >= limit;
+      const hide = !table && k >= limit;
+      if (it.el.hidden !== hide) it.el.hidden = hide;
     });
     const rest = shown.length - limit;
-    $("#next").hidden = rest <= 0;
+    $("#next").hidden = table || rest <= 0;
+    list.hidden = table;
+    tablewrap.hidden = !table;
+    if (table) drawTable();
     $("#next").textContent = "Show " + Math.min(30, rest) + " more (" + rest + " left)";
     if (move) {
       const tops = shown.slice(0, 8).map((it) => [it, it.el.getBoundingClientRect().top]);
@@ -130,11 +166,17 @@ function initList() {
     const page = s.cat && !s.cat.includes("/") ? s.cat : "";
     const params = new URLSearchParams(
       keys.filter((k) => s[k] && !(k === "cat" && page)).map((k) => [k, s[k]]),
-    ).toString();
+    );
+    if (view === "table") params.set("view", "table");
+    if (view === "table" && col) {
+      params.set("col", col);
+      if (dir < 0) params.set("dir", "desc");
+    }
+    const query = params.toString();
     history.replaceState(
       null,
       "",
-      base.pathname + (page ? page + "/" : "") + (params ? "?" + params : "") + location.hash,
+      base.pathname + (page ? page + "/" : "") + (query ? "?" + query : "") + location.hash,
     );
 
     if (start) {
@@ -174,6 +216,78 @@ function initList() {
 
   form.elements.cat.value = document.body.dataset.cat;
   const params = new URLSearchParams(location.search);
+  let saved = null;
+  try {
+    saved = localStorage.getItem("view");
+  } catch {}
+  view = (params.has("view") ? params.get("view") : saved) === "table" ? "table" : "list";
+  if (cols[params.get("col")]) {
+    col = params.get("col");
+    dir = params.get("dir") === "desc" ? -1 : 1;
+  }
+  function setView(v, remember) {
+    view = v;
+    for (const b of viewButtons) b.setAttribute("aria-pressed", b.dataset.view === v);
+    if (remember)
+      try {
+        localStorage.setItem("view", v);
+      } catch {}
+  }
+  setView(view);
+  for (const b of viewButtons)
+    b.addEventListener("click", () => {
+      setView(b.dataset.view, true);
+      apply();
+    });
+  wide.addEventListener("change", () => apply());
+  const heads = [...document.querySelectorAll("#table th")];
+  for (const th of heads)
+    th.querySelector("button").addEventListener("click", () => {
+      const c = th.dataset.col;
+      dir = col === c ? -dir : 1;
+      col = c;
+      markSort();
+      apply();
+    });
+  function markSort() {
+    for (const o of heads)
+      o.setAttribute(
+        "aria-sort",
+        o.dataset.col === col ? (dir > 0 ? "ascending" : "descending") : "none",
+      );
+  }
+  markSort();
+
+  function drawTable() {
+    const frag = document.createDocumentFragment();
+    for (const it of shown) {
+      const tr = document.createElement("tr");
+      const link = it.el.querySelector("h3 a");
+      const cells = [null, cols.cat(it), cols.get(it), it.tags[1], it.tags[2], it.tags[3]];
+      cells.forEach((text, k) => {
+        const td = document.createElement("td");
+        if (k === 0) {
+          const a = document.createElement("a");
+          a.href = link.href;
+          a.textContent = it.name;
+          td.append(a);
+          if (it.d.price === "discount") {
+            const s = document.createElement("span");
+            s.className = "disc";
+            s.textContent = "Discount";
+            td.append(s);
+          }
+        } else {
+          td.textContent = text;
+          if (k === 4) td.className = { no: "ok", yes: "warn", unknown: "na" }[it.d.card];
+          if (k === 5) td.className = "lvl lvl-" + it.d.level;
+        }
+        tr.append(td);
+      });
+      frag.append(tr);
+    }
+    tbody.replaceChildren(frag);
+  }
   for (const k of keys) {
     const v = params.get(k),
       f = form.elements[k];

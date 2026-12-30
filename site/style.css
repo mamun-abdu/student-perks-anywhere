@@ -1108,3 +1108,148 @@ footer a {
 main:has(#empty:not([hidden])) .ask {
   display: none;
 }
+
+/* List and table views */
+.view {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .view {
+    display: inline-flex;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 2px;
+    background: var(--card);
+  }
+  .view button {
+    min-height: 34px;
+    border: 0;
+    border-radius: 6px;
+    padding: 0 12px;
+    background: none;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .view button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .layout:has(#tablewrap:not([hidden])) {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+.tablewrap {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+#table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+#table th {
+  position: sticky;
+  top: var(--bar-h, 118px);
+  z-index: 2;
+  background: var(--card);
+  text-align: left;
+  font: 500 12px/1.4 var(--mono);
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  padding: 0;
+  white-space: nowrap;
+}
+#table th:first-child {
+  border-top-left-radius: 12px;
+}
+#table th:last-child {
+  border-top-right-radius: 12px;
+}
+#table th button {
+  all: unset;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  cursor: pointer;
+}
+#table th button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+  border-radius: 6px;
+}
+#table th button::after {
+  content: "↕";
+  opacity: 0.45;
+  font-family: system-ui;
+}
+#table th[aria-sort="ascending"] button,
+#table th[aria-sort="descending"] button {
+  color: var(--accent);
+}
+#table th[aria-sort="ascending"] button::after {
+  content: "↑";
+  opacity: 1;
+}
+#table th[aria-sort="descending"] button::after {
+  content: "↓";
+  opacity: 1;
+}
+#table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+#table tbody tr:last-child td {
+  border-bottom: 0;
+}
+#table tbody tr:hover td {
+  background: var(--bg);
+}
+#table td:first-child {
+  font-weight: 600;
+  min-width: 150px;
+}
+#table td:first-child a {
+  text-decoration: none;
+}
+#table td:first-child a:hover {
+  text-decoration: underline;
+}
+#table td:nth-child(2),
+#table td:nth-child(4) {
+  color: var(--muted);
+}
+#table td:nth-child(3) {
+  min-width: 220px;
+}
+#table td.ok {
+  color: var(--accent);
+  font-weight: 600;
+}
+#table td.warn {
+  color: var(--warn);
+  font-weight: 600;
+}
+#table td.na {
+  color: var(--muted);
+}
+#table td.lvl {
+  white-space: nowrap;
+}
+.disc {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--warn-bg);
+  color: var(--warn);
+}

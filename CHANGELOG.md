@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.1.0] - 2026-12-30
+
+### Changed
+
+- The README opens with the banner, the website link, the badges and the ten "Start here" picks, followed by the contents.
+- "Student offers that don't work the way people say" now sits after the categories, just before "Left out, and why".
+- Each README entry shows its price, proof, card and difficulty tags on the line under the description.
+- "Country limits: not stated" is no longer repeated in every entry's details.
+- The website hero no longer links to the myths page. The link is in the top nav and the footer.
+
+### Added
+
+- A List/Table switch on the website for screens 1024px and wider. Table columns sort on click, the header stays in view while scrolling, and the choice is kept in the URL and in the browser.
+
 ## [1.0.0] - 2026-12-30
 
 ### Added
@@ -13,3 +27,5 @@
 - Unit tests and linting in CI.
 
 [1.0.0]: https://github.com/mamun-abdu/student-perks-anywhere/releases/tag/v1.0.0
+
+[1.1.0]: https://github.com/mamun-abdu/student-perks-anywhere/releases/tag/v1.1.0

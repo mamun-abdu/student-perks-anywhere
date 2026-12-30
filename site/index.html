@@ -55,7 +55,6 @@
     <figure class="globe">
       <img src="${root}globe.svg" alt="" width="400" height="400">
     </figure>
-    <p class="more"><a href="${root}myths/">$mythcount student offers that don't hold up</a></p>
   </section>
 </div>
 <main>
@@ -93,6 +92,10 @@
       <div class="toolbar">
         <h2 id="count" aria-live="polite">$count</h2>
         <div class="tools js">
+          <div class="view" role="group" aria-label="View">
+            <button type="button" data-view="list" aria-pressed="true">List</button>
+            <button type="button" data-view="table" aria-pressed="false">Table</button>
+          </div>
           <button type="button" id="share">Copy link</button>
           <label><span class="sr">Sort by</span><select name="sort" form="filters">
             <option value="">Top picks</option>
@@ -105,6 +108,19 @@
       <ol id="list" tabindex="-1">
 $entries
       </ol>
+      <div class="tablewrap" id="tablewrap" hidden>
+        <table id="table">
+          <thead><tr>
+            <th scope="col" data-col="name" aria-sort="none"><button type="button">Offer</button></th>
+            <th scope="col" data-col="cat" aria-sort="none"><button type="button">Category</button></th>
+            <th scope="col" data-col="get" aria-sort="none"><button type="button">What you get</button></th>
+            <th scope="col" data-col="proof" aria-sort="none"><button type="button">Proof</button></th>
+            <th scope="col" data-col="card" aria-sort="none"><button type="button">Card</button></th>
+            <th scope="col" data-col="level" aria-sort="none"><button type="button">Difficulty</button></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
       <button type="button" id="next" hidden></button>
       <div id="empty" hidden><h3>No offers match</h3><p>Try a shorter search or fewer filters. If you know an offer that fits, send it in.</p><p class="empty-actions"><button type="button" id="clear">Clear filters</button><a class="btn" href="$suggest" data-suggest>Suggest an offer</a></p></div>
     </section>
@@ -150,6 +166,7 @@ $left
 </main>
 <footer class="wrap">
   <p>Offers change, so check the official page before you plan around one. Tried something? <a href="$repo/issues/new?template=report.yml">Report whether it worked in your country.</a></p>
+  <p><a href="${root}myths/">Offers that don't hold up</a> · <a href="${root}./#left-out">Left out, and why</a></p>
   <p><a href="${root}perks.json">Data (JSON)</a> · <a href="$repo/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="$repo">Star on GitHub</a> · <a href="$repo/blob/main/LICENSE">CC0</a>. Not affiliated with any provider listed.</p>
 </footer>
 </body>
