@@ -508,7 +508,7 @@ def site():
             h1=e(s["title"]),
             lede=e(f"{names} and more. " + LEDE.split(". ", 1)[1]),
             title=e(f"{s['title']} | Student Perks Anywhere"),
-            alt=e(f"Student Perks Anywhere — {s['title']}"),
+            alt=e(f"Student Perks Anywhere: {s['title']}"),
             desc=e(
                 f"{len(items)} student offers including {names}. Who qualifies, the proof needed and whether you need a card."
             ),
@@ -539,7 +539,7 @@ def site():
         myths=myths,
         suggest=e(suggest_url()),
         title=e(MYTHS),
-        alt=e("Student Perks Anywhere — " + MYTHS),
+        alt=e("Student Perks Anywhere: " + MYTHS),
         desc=f"{len(data['myths'])} commonly shared student offers, checked against the providers' own terms.",
     )
     (OUT / "sitemap.xml").write_text(
