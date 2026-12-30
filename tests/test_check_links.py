@@ -15,7 +15,7 @@ class LinkCheckTest(unittest.TestCase):
             self.assertEqual(check_links.classify(status), "ok")
         for status in (404, 410, "DNSError", "Invalid URL"):
             self.assertEqual(check_links.classify(status), "broken")
-        for status in (401, 408, 500, 503, "TimeoutError"):
+        for status in (401, 408, 500, 503, "TimeoutError", "SSLCertVerificationError"):
             self.assertEqual(check_links.classify(status), "unverified")
 
     @mock.patch("check_links.urllib.request.urlopen")

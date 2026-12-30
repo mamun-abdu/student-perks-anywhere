@@ -66,7 +66,7 @@ def classify(status):
             # Access restrictions, rate limits and temporary outages don't mean a page is gone.
             return "unverified"
         return "broken"
-    if status in ("DNSError", "Invalid URL", "ConnectionRefusedError", "SSLCertVerificationError"):
+    if status in ("DNSError", "Invalid URL", "ConnectionRefusedError"):
         return "broken"
     return "unverified"
 
@@ -112,7 +112,7 @@ def error_name(error):
 
 
 def retryable(result):
-    if result.kind == "ok" or result.status == "Invalid URL":
+    if result.kind == "ok" or result.status in ("Invalid URL", "SSLCertVerificationError"):
         return False
     if isinstance(result.status, int):
         return result.status in (408, 429, 500, 502, 503, 504)
@@ -168,7 +168,7 @@ def summarize(found, results):
             lines += [
                 f"<details><summary>Unverified links ({counts['unverified']})</summary>",
                 "",
-                "These sites refused or limited the request, or did not respond in time. "
+                "These sites refused or limited the request, had a certificate problem, or did not respond in time. "
                 "They usually still open in a browser.",
                 "",
             ]
