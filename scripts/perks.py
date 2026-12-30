@@ -147,8 +147,8 @@ def summary(data):
         ]
     )
     return (
-        f"{badges}\n\n**[Search and filter all {n} entries on the website]({HOME})** · "
-        f"**[Suggest an offer]({suggest_url()})**"
+        f"**[Search and filter all {n} entries on the website]({HOME})** · "
+        f"**[Suggest an offer]({suggest_url()})**\n\n{badges}"
     )
 
 
@@ -164,16 +164,33 @@ def card_label(data, p):
     return data["card_options"][p["card_required"]]
 
 
+SHORT_PROOF = {
+    "none": "No proof",
+    "email": "School email",
+    "id": "ID check",
+    "github": "GitHub pack",
+    "application": "Application",
+    "unknown": "Proof not stated",
+}
+
+
+def short_proof(p):
+    if p["proof_types"] == ["unknown"]:
+        return "Proof not stated"
+    return " or ".join(SHORT_PROOF[t] for t in p["proof_types"])
+
+
 def entry_md(data, p):
     tags = [
         data["prices"][p["price"]],
-        proof_label(data, p),
+        short_proof(p),
         card_label(data, p),
         data["difficulties"][p["difficulty"]],
     ]
     if p["value"] != UNSTATED:
-        tags.append(f"Value: {md(p['value'])}")
-    facts = [("Who", p["who"]), ("Proof", p["proof"]), ("How to claim", p["claim"])]
+        tags.append(md(p["value"]))
+    who = p["who"].removesuffix(". Country limits: not stated")
+    facts = [("Who", who), ("Proof", p["proof"]), ("How to claim", p["claim"])]
     if p["card"] not in (UNSTATED, "No", "Not needed"):
         facts.append(("Card", p["card"]))
     facts.append(("Note", p["notes"]))
@@ -190,7 +207,7 @@ def entry_md(data, p):
         )
     return (
         f"- [{p['name']}]({p['url']}) - {sentence(p['get'])} "
-        f"<details><summary><i>{' · '.join(tags)}</i></summary>{body}</details>"
+        f"<details><summary>{' · '.join(tags)}</summary>{body}</details>"
     )
 
 
@@ -203,42 +220,46 @@ def groups(data, s):
 
 def render(data):
     perks = data["perks"]
-    out = ["## Contents", "", "- [Start here](#start-here)", f"- [{MYTHS}](#{slug(MYTHS)})"]
+    out = ["<p><strong>Start here</strong></p>", "", "Ten picks that suit most students.", ""]
+    for p in sorted((p for p in perks if "top" in p), key=lambda p: p["top"]):
+        out.append(f"- [{p['name']}]({HOME}#{p['id']}) - {md(p['top_reason'])}")
+    out += ["", "## Contents", ""]
     for s in data["sections"]:
         out.append(f"- [{s['title']}](#{slug(s['title'])})")
         out += [f"  - [{x['title']}](#{slug(x['title'])})" for x in s.get("subsections", [])]
     out += [
+        f"- [{MYTHS}](#{slug(MYTHS)})",
         "- [Left out, and why](#left-out-and-why)",
         "- [Getting verified without a .edu email](#getting-verified-without-a-edu-email)",
         "- [More lists](#more-lists)",
-        "",
-        "## Start here",
-        "",
-        "Ten picks that suit most students. Each links to its details on the website.",
+        "- [Images to share](#images-to-share)",
         "",
     ]
-    for p in sorted((p for p in perks if "top" in p), key=lambda p: p["top"]):
-        out.append(f"- [{p['name']}]({HOME}#{p['id']}) - {md(p['top_reason'])}")
-    myths = [
-        f"- **{x['name']}**<br>Claim: {md(x['claim'])}<br>Reality: {md(x['why'])} "
-        f"[Source: {domain(x['url'])}]({x['url']})"
-        for x in data["myths"]
-    ]
-    out += [
-        "",
-        f"## {MYTHS}",
-        "",
-        f"{MYTH_INTRO} Checked in {data['checked']}. [Read this on the website]({HOME}myths/) "
-        f"or see all {len(data['left_out'])} under [Left out, and why](#left-out-and-why).",
-        "",
-    ]
-    out += (
-        myths[:8]
-        + ["", "<details>", f"<summary>Show {len(myths) - 8} more</summary>", ""]
-        + myths[8:]
-    )
-    out += ["", "</details>", ""]
 
+    out += [
+        "<details>",
+        "<summary>How to read an entry</summary>",
+        "",
+        "Open the tag line under any entry to see who qualifies and how to claim it. "
+        "Each group lists free offers first, then discounts, in alphabetical order.",
+        "",
+        "**Free or Discount:** whether the main offer costs anything. A free trial period followed by a discount counts as free.",
+        "",
+        '**Proof:** what you show to get in. "GitHub pack" means the GitHub Student Developer Pack.',
+        "",
+        "**Card:** whether you need a payment card.",
+        "",
+        "**Difficulty:** an editorial rating. Easy means sign up and start. Medium means verification or a cohort application. Hard means competitive selection.",
+        "",
+        "**Value:** shown only when the provider gives a figure.",
+        "",
+        "**Not stated:** the official page doesn't say, so the list doesn't guess.",
+        "",
+        "Offers change often, so check the official page before you plan around one.",
+        "",
+        "</details>",
+        "",
+    ]
     for s in data["sections"]:
         n = sum(p["section"] == s["id"] for p in perks)
         out += [
@@ -252,6 +273,25 @@ def render(data):
             if sub:
                 out += [f"### {sub['title']}", ""]
             out += [entry_md(data, p) for p in items] + [""]
+
+    myths = [
+        f"- **{x['name']}**<br>Claim: {md(x['claim'])}<br>Reality: {md(x['why'])} "
+        f"[Source: {domain(x['url'])}]({x['url']})"
+        for x in data["myths"]
+    ]
+    out += [
+        f"## {MYTHS}",
+        "",
+        f"{MYTH_INTRO} Checked in {data['checked']}. [Read this on the website]({HOME}myths/) "
+        f"or see all {len(data['left_out'])} under [Left out, and why](#left-out-and-why).",
+        "",
+    ]
+    out += (
+        myths[:8]
+        + ["", "<details>", f"<summary>Show {len(myths) - 8} more</summary>", ""]
+        + myths[8:]
+    )
+    out += ["", "</details>", ""]
     out += [
         "## Left out, and why",
         "",
