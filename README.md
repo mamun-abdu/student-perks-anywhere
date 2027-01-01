@@ -6,9 +6,9 @@
 
 <!-- summary:start -->
 
-**[Search and filter all 202 entries on the website](https://mamun-abdu.github.io/student-perks-anywhere/)** · **[Suggest an offer](https://github.com/mamun-abdu/student-perks-anywhere/issues/new?template=suggest.yml&title=%5BAdd%5D%20)**
+**[Search and filter all 203 entries on the website](https://mamun-abdu.github.io/student-perks-anywhere/)** · **[Suggest an offer](https://github.com/mamun-abdu/student-perks-anywhere/issues/new?template=suggest.yml&title=%5BAdd%5D%20)**
 
-[![entries: 202](https://img.shields.io/badge/entries-202-0e5c42?style=flat-square)](#contents) [![last checked: Dec 2026](https://img.shields.io/badge/last%20checked-Dec%202026-52605a?style=flat-square)](https://github.com/mamun-abdu/student-perks-anywhere/commits/main/data/perks.json) [![license: CC0-1.0](https://img.shields.io/badge/license-CC0--1.0-52605a?style=flat-square)](LICENSE)
+[![entries: 203](https://img.shields.io/badge/entries-203-0e5c42?style=flat-square)](#contents) [![last checked: Dec 2026](https://img.shields.io/badge/last%20checked-Dec%202026-52605a?style=flat-square)](https://github.com/mamun-abdu/student-perks-anywhere/commits/main/data/perks.json) [![license: CC0-1.0](https://img.shields.io/badge/license-CC0--1.0-52605a?style=flat-square)](LICENSE)
 
 <!-- summary:end -->
 
@@ -90,7 +90,7 @@ Offers change often, so check the official page before you plan around one.
 
 ## Developer and cloud
 
-41 entries. [Open on the website](https://mamun-abdu.github.io/student-perks-anywhere/dev/) · [Share image](docs/share/dev.png) · [Suggest an offer](https://github.com/mamun-abdu/student-perks-anywhere/issues/new?template=suggest.yml&title=%5BAdd%5D%20&details=Category%3A%20Developer%20and%20cloud%0A%0A)
+42 entries. [Open on the website](https://mamun-abdu.github.io/student-perks-anywhere/dev/) · [Share image](docs/share/dev.png) · [Suggest an offer](https://github.com/mamun-abdu/student-perks-anywhere/issues/new?template=suggest.yml&title=%5BAdd%5D%20&details=Category%3A%20Developer%20and%20cloud%0A%0A)
 
 ### Cloud, hosting and domains
 
@@ -108,6 +108,7 @@ Offers change often, so check the official page before you plan around one.
 - [.TECH domain](https://get.tech/github-student-developer-pack) - One standard .tech domain, free for one year. <details><summary>Free · GitHub pack · Card not stated · Medium</summary><b>Who:</b> Students approved for the GitHub pack.<br><b>Proof:</b> Approved GitHub Student Developer Pack.<br><b>How to claim:</b> Open the .TECH page for GitHub students, sign in with GitHub and register a name.<br><b>Note:</b> Only the first year is free, so check the renewal price before you put it on a CV.</details>
 - [Travis CI](https://www.travis-ci.com/education/) - Free private CI builds while you're a student. <details><summary>Free · GitHub pack · Card not stated · Medium</summary><b>Who:</b> Students approved for the GitHub pack.<br><b>Proof:</b> Approved GitHub Student Developer Pack.<br><b>How to claim:</b> Sign in to Travis CI with your approved GitHub account.<br><b>Note:</b> One concurrent job, unlimited collaborators, fair use applies.</details>
 - [Zyte Scrapy Cloud](https://www.zyte.com/scrapy-cloud-student-backpack/) - One free Scrapy Cloud unit for running web crawlers. <details><summary>Free · GitHub pack · Card not stated · Medium</summary><b>Who:</b> Students approved for the GitHub pack.<br><b>Proof:</b> Approved GitHub Student Developer Pack.<br><b>How to claim:</b> Sign up from Zyte's student page through the GitHub pack.<br><b>Note:</b> Unlimited crawl time and 120 days of data retention.</details>
+- [JustMac.app](https://justmac.app/en/mac-for-students) - 10% off one payment for a real Mac you rent by the day or week and use in the browser, to build and upload iOS apps with Xcode. <details><summary>Discount · No proof · Card needed · Easy</summary><b>Who:</b> Anyone 18+ who is learning to code: in college, at a bootcamp or on their own.<br><b>Proof:</b> None: no .edu email or student ID needed.<br><b>How to claim:</b> Enter the code STUDENT10 when you pay for a day or week of Mac rental.<br><b>Card:</b> Yes, to pay for the rental.<br><b>Note:</b> The code covers one payment; auto-renewal is on by default and renews at the full price.</details>
 
 ### IDEs and coding tools
 
