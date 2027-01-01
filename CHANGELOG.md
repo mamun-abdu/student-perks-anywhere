@@ -31,6 +31,13 @@
 
 - A List/Table switch on the website for screens 1024px and wider. Table columns sort on click, the header stays in view while scrolling, and the choice is kept in the URL and in the browser.
 
+## [1.0.1] - 2026-12-30
+
+### Changed
+
+- The website uses a static SVG map instead of the WebGL globe, which cut page blocking time and raised the mobile Lighthouse score.
+- Lint config, generator tests and a changelog were added, and CI installs ruff with pip.
+
 ## [1.0.0] - 2026-12-30
 
 ### Added
