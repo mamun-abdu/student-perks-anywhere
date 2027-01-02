@@ -1,5 +1,5 @@
 name: "Report: worked / didn't work from my country"
-description: Report whether an offer on this list worked in your country.
+description: Report whether one offer worked in your country.
 title: "[Report] "
 labels: ["report"]
 body:
@@ -10,6 +10,7 @@ body:
     id: perk
     attributes:
       label: Which offer?
+      description: Enter one perk. Open a separate issue for each additional perk.
       placeholder: Figma for Education
     validations:
       required: true
@@ -61,3 +62,10 @@ body:
     attributes:
       label: Details
       description: The error message, how long approval took, or what finally worked.
+  - type: checkboxes
+    id: one_perk
+    attributes:
+      label: One perk
+      options:
+        - label: This issue is about one perk only.
+          required: true

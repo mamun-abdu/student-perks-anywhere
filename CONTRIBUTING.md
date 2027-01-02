@@ -8,7 +8,7 @@ Don't attach your student ID, documents, email address or any codes. Saying what
 
 ## Suggest a new entry
 
-[Open an issue](https://github.com/mamun-abdu/student-perks-anywhere/issues/new?template=suggest.yml) or send a pull request. An entry gets added if:
+[Open an issue](https://github.com/mamun-abdu/student-perks-anywhere/issues/new?template=suggest.yml) or send a pull request, with one perk per submission. An entry gets added if:
 
 - it's free or clearly discounted for students, or a free course or tool that's useful to them;
 - students outside the US and EU can apply, going by the official terms;
@@ -34,9 +34,11 @@ For listing changes, edit only `data/perks.json`, then regenerate the README. Th
    - `difficulty`: `easy` (sign up and start), `medium` (verification or a cohort) or `hard` (competitive selection)
 4. Keep `claim` to one plain sentence and don't start `get` with the entry's name. The script handles sorting.
 5. Set `"status": "official"` after checking the provider's page.
-6. Run:
+6. Set `last_verified` to the date you checked the link (`YYYY-MM-DD`) if it returned HTTP 200. Otherwise use `"unverified"`. Don't copy this date from another entry.
+7. Run:
 
 ```sh
+python3 scripts/validate.py
 python3 scripts/perks.py build
 python3 -m unittest discover -s tests
 ```

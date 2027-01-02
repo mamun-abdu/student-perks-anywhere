@@ -1,5 +1,5 @@
 name: Report a broken or changed perk
-description: An offer changed, ended, or has a broken link.
+description: One offer changed, ended, or has a broken link.
 title: "[Outdated] "
 labels: ["outdated"]
 body:
@@ -7,6 +7,7 @@ body:
     id: perk
     attributes:
       label: Which perk?
+      description: Enter one perk. Open a separate issue for each additional perk.
     validations:
       required: true
   - type: dropdown
@@ -31,3 +32,10 @@ body:
     id: url
     attributes:
       label: Corrected link or updated terms (optional)
+  - type: checkboxes
+    id: one_perk
+    attributes:
+      label: One perk
+      options:
+        - label: This issue is about one perk only.
+          required: true

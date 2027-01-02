@@ -1,5 +1,5 @@
 name: Suggest a perk
-description: Suggest a student offer that's missing from the list.
+description: Suggest one student offer that's missing from the list.
 title: "[Add] "
 labels: ["suggestion"]
 body:
@@ -10,6 +10,7 @@ body:
     id: perk
     attributes:
       label: Name
+      description: Enter one perk. Open a separate issue for each additional perk.
       placeholder: Figma for Education
     validations:
       required: true
@@ -63,3 +64,10 @@ body:
       options: ["No", "Yes"]
     validations:
       required: true
+  - type: checkboxes
+    id: one_perk
+    attributes:
+      label: One perk
+      options:
+        - label: This issue is about one perk only.
+          required: true
