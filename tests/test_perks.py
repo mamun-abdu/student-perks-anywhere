@@ -85,9 +85,9 @@ class GeneratorTest(unittest.TestCase):
         data = perks.load()
         removed = next(p for p in data["perks"] if "top" in p)
         data["perks"].remove(removed)
-        picks = sum("top" in p for p in data["perks"])
-        word = "pick that suits" if picks == 1 else "picks that suit"
-        self.assertIn(f"{picks} {word} most students.", perks.render(data))
+        if data["perks"]:
+            pick = next(p for p in data["perks"] if "top" in p)
+            self.assertIn(f"- [{pick['name']}]({perks.HOME}#{pick['id']})", perks.render(data))
         self.assertIn(f"all {len(data['perks'])} entries", perks.summary(data))
         with (
             tempfile.TemporaryDirectory() as tmp,

@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+### Added
+
+- JustMac.app and Omi Plus.
+- Entry validation for required fields, verification dates and duplicate names or URLs.
+- Verification dates for each perk's link.
+
+### Changed
+
+- Link checks run weekly, on pull requests and on manual request.
+- Issue and pull request templates ask for one perk per submission.
+- The README is shorter and repeats less of the excluded offers.
+
 ## [1.1.1] - 2026-12-30
 
 ### Added

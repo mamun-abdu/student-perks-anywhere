@@ -4,7 +4,7 @@
 
 - Every push and pull request checks the data, runs the tests and confirms that the README matches `data/perks.json`.
 - Every push to `main` rebuilds and publishes the [website](https://mamun-abdu.github.io/student-perks-anywhere/) from `data/perks.json`.
-- On the 1st of each month at 03:17 UTC (09:17 in Dhaka), [Check links](https://github.com/mamun-abdu/student-perks-anywhere/actions/workflows/link-check.yml) checks every URL in the data. To run it sooner, open that page and choose **Run workflow**.
+- Every Monday at 03:17 UTC (09:17 in Dhaka), and on every pull request, [Check links](https://github.com/mamun-abdu/student-perks-anywhere/actions/workflows/link-check.yml) checks every URL in the data. To run it sooner, open that page and choose **Run workflow**.
 
 The link check writes its results to the run summary. If any links are broken, the run fails and GitHub sends an email to the account that last changed the schedule. To receive email, enable **Email** under GitHub's [Actions notification settings](https://github.com/settings/notifications). GitHub disables scheduled workflows in public repositories after 60 days without repository activity; if that happens, re-enable **Check links** from the Actions tab.
 
@@ -15,6 +15,8 @@ The link check writes its results to the run summary. If any links are broken, t
 3. Review [pull requests](https://github.com/mamun-abdu/student-perks-anywhere/pulls). Check the official source, merge those that pass, and close the rest.
 
 If nothing is broken and there are no useful reports, there's nothing to change.
+
+To update the `last_verified` dates for perk links, run `python3 scripts/check_links.py --update-dates` on a branch. It records today's date when the link returns HTTP 200, marks the other links `"unverified"`, and regenerates the README. The scheduled workflow never changes files.
 
 ## Edit the data on GitHub
 
@@ -31,6 +33,7 @@ Get a local copy with `git clone https://github.com/mamun-abdu/student-perks-any
 After editing, run:
 
 ```sh
+python3 scripts/validate.py
 python3 scripts/perks.py build
 python3 scripts/perks.py build --check
 python3 -m unittest discover -s tests

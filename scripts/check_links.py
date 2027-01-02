@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check every URL in data/perks.json and report broken links."""
 
+import argparse
 import html
 import http.client
 import json
@@ -14,9 +15,12 @@ import urllib.request
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from datetime import date
+from functools import partial
 from urllib.parse import quote, urlsplit, urlunsplit
 
 import perks
+from validate import validate
 
 TIMEOUT = 15
 ATTEMPTS = 3
@@ -120,9 +124,14 @@ def retryable(result):
 
 
 def check(url):
-    result = request(url, "HEAD")
-    if result.kind == "ok":
-        return result
+    return run_check(url)
+
+
+def run_check(url, use_head=True):
+    if use_head:
+        result = request(url, "HEAD")
+        if result.kind == "ok":
+            return result
     for attempt in range(ATTEMPTS):
         result = request(url, "GET")
         if not retryable(result) or attempt == ATTEMPTS - 1:
@@ -183,13 +192,34 @@ def summarize(found, results):
     return "\n".join(lines)
 
 
+def stamp(data, results):
+    today = date.today().isoformat()
+    for p in data["perks"]:
+        p["last_verified"] = today if results[p["url"]].status == 200 else "unverified"
+
+
 def main():
-    perks.load()
-    found = collect(json.loads(perks.DATA.read_text(encoding="utf-8")))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--update-dates",
+        action="store_true",
+        help="record today's date for perk links that return HTTP 200; mark others unverified",
+    )
+    args = parser.parse_args()
+    data = json.loads(perks.DATA.read_text(encoding="utf-8"))
+    checker = check
+    if args.update_dates:
+        found = {}
+        checker = partial(run_check, use_head=False)
+        for p in data["perks"]:
+            found.setdefault(p["url"], []).append(p["name"])
+    else:
+        perks.load()
+        found = collect(data)
     if not found:
         sys.exit("No links found in data/perks.json")
     with ThreadPoolExecutor(WORKERS) as pool:
-        results = dict(zip(found, pool.map(check, found), strict=True))
+        results = dict(zip(found, pool.map(checker, found), strict=True))
     for url, result in results.items():
         if result.kind != "ok":
             print(f"{result.kind:10} {result.status}  {url}")
@@ -198,6 +228,21 @@ def main():
         f"{len(results)} links: {counts['ok']} working, "
         f"{counts['broken']} broken, {counts['unverified']} unverified"
     )
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        for url, result in results.items():
+            if result.kind == "unverified":
+                message = f"{url}: {result.status}"
+                message = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+                print(f"::warning::{message}")
+    if args.update_dates:
+        stamp(data, results)
+        errors = validate(data)
+        if errors:
+            sys.exit("\n".join(errors))
+        perks.DATA.write_text(
+            json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+        perks.build(check=False)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as f:

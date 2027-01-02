@@ -18,6 +18,8 @@ from pathlib import Path
 from string import Template
 from urllib.parse import quote, urlencode, urlparse
 
+from validate import validate
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "perks.json"
 README = ROOT / "README.md"
@@ -25,24 +27,6 @@ SITE = ROOT / "site"
 OUT = ROOT / "_site"
 REPO = "https://github.com/mamun-abdu/student-perks-anywhere"
 HOME = "https://mamun-abdu.github.io/student-perks-anywhere/"
-FIELDS = [
-    "id",
-    "section",
-    "name",
-    "url",
-    "get",
-    "who",
-    "proof",
-    "proof_types",
-    "card",
-    "card_required",
-    "difficulty",
-    "price",
-    "value",
-    "claim",
-    "notes",
-    "status",
-]
 UNSTATED = "Not stated"
 SHARE = ROOT / "docs" / "share"
 MYTHS = "Student offers that don't work the way people say"
@@ -56,34 +40,7 @@ LEDE = (
 
 def load():
     data = json.loads(DATA.read_text(encoding="utf-8"))
-    sections = {s["id"]: s for s in data["sections"]}
-    seen, errors = set(), []
-    for p in data["perks"]:
-        pid = p.get("id", "?")
-        errors += [f"{pid}: missing {f}" for f in FIELDS if not p.get(f)]
-        if pid in seen:
-            errors.append(f"{pid}: duplicate id")
-        seen.add(pid)
-        checks = [
-            ("section", sections),
-            ("status", data["statuses"]),
-            ("card_required", data["card_options"]),
-            ("difficulty", data["difficulties"]),
-            ("price", data["prices"]),
-        ]
-        errors += [f"{pid}: unknown {f}" for f, allowed in checks if p.get(f) not in allowed]
-        subs = {x["id"] for x in sections.get(p.get("section"), {}).get("subsections", [])}
-        if p.get("sub") not in (subs or {None}):
-            errors.append(f"{pid}: unknown or missing sub")
-        if any(t not in data["proof_types"] for t in p.get("proof_types", [])):
-            errors.append(f"{pid}: unknown proof type")
-        if not p.get("url", "").startswith("https://"):
-            errors.append(f"{pid}: url must be https")
-    errors += [
-        f"{x['name']}: myth needs a claim"
-        for x in data["left_out"]
-        if "myth" in x and not x.get("claim")
-    ]
+    errors = validate(data)
     if errors:
         sys.exit("\n".join(errors))
     order = {}
@@ -194,10 +151,19 @@ def entry_md(data, p):
     if p["value"] != UNSTATED:
         tags.append(md(p["value"]))
     who = p["who"].removesuffix(". Country limits: not stated")
-    facts = [("Who", who), ("Proof", p["proof"]), ("How to claim", p["claim"])]
-    if p["card"] not in (UNSTATED, "No", "Not needed"):
+    facts = [("Who", who)]
+    proof = p["proof"]
+    repeated = {UNSTATED, "None", "No student proof mentioned", short_proof(p)}
+    if p["proof_types"] == ["github"]:
+        repeated.add("Approved GitHub Student Developer Pack")
+    if proof not in repeated:
+        facts.append(("Proof", proof))
+    facts.append(("How to claim", p["claim"]))
+    if p["card"] not in (UNSTATED, "No", "No card", "Not needed"):
         facts.append(("Card", p["card"]))
     facts.append(("Note", p["notes"]))
+    if p["last_verified"] == "unverified":
+        tags.append("Link unverified")
     body = "<br>".join(f"<b>{k}:</b> {sentence(v)}" for k, v in facts)
     if len(data["statuses"]) > 1:
         body += f" {data['statuses'][p['status']]}."
@@ -227,19 +193,12 @@ def render(data):
     picks = sorted((p for p in perks if "top" in p), key=lambda p: p["top"])
     out = []
     if picks:
-        pick_word = "pick that suits" if len(picks) == 1 else "picks that suit"
-        out += [
-            "<p><strong>Start here</strong></p>",
-            "",
-            f"{len(picks)} {pick_word} most students.",
-            "",
-        ]
+        out += ["<p><strong>Start here</strong></p>", ""]
     for p in picks:
         out.append(f"- [{p['name']}]({HOME}#{p['id']}) - {md(p['top_reason'])}")
     out += ["", "## Contents", ""]
     for s in data["sections"]:
         out.append(f"- [{s['title']}](#{slug(s['title'])})")
-        out += [f"  - [{x['title']}](#{slug(x['title'])})" for x in s.get("subsections", [])]
     out += [
         f"- [{MYTHS}](#{slug(MYTHS)})",
         "- [Left out, and why](#left-out-and-why)",
@@ -253,33 +212,24 @@ def render(data):
         "<details>",
         "<summary>How to read an entry</summary>",
         "",
-        "Open the tag line under any entry to see who qualifies and how to claim it. "
-        "Each group lists free offers first, then discounts, in alphabetical order.",
+        "Open the tag line to see eligibility, claim instructions and notes. "
+        "Each group lists free offers first, then discounts, in alphabetical order. "
+        '"GitHub pack" means the GitHub Student Developer Pack. '
+        "Difficulty is an editorial rating: easy means sign up and start, "
+        "medium means verification or a cohort, and hard means competitive selection.",
         "",
-        "**Free or Discount:** whether the main offer costs anything. A free trial period followed by a discount counts as free.",
-        "",
-        '**Proof:** what you show to get in. "GitHub pack" means the GitHub Student Developer Pack.',
-        "",
-        "**Card:** whether you need a payment card.",
-        "",
-        "**Difficulty:** an editorial rating. Easy means sign up and start. Medium means verification or a cohort application. Hard means competitive selection.",
-        "",
-        "**Value:** shown only when the provider gives a figure.",
-        "",
-        "**Not stated:** the official page doesn't say, so the list doesn't guess.",
-        "",
-        "Offers change often, so check the official page before you plan around one.",
+        f"[The data]({REPO}/blob/main/data/perks.json) records when each perk's link last opened. "
+        "Links that could not be checked are marked as unverified. "
+        "Confirm the terms on the official page before applying.",
         "",
         "</details>",
         "",
     ]
     for s in data["sections"]:
-        n = sum(p["section"] == s["id"] for p in perks)
         out += [
             f"## {s['title']}",
             "",
-            f"{n} {entry_word(n)}. [Open on the website]({HOME}{s['id']}/) · [Share image](docs/share/{s['id']}.png) · "
-            f"[Suggest an offer]({suggest_url(s['title'])})",
+            f"[Open on the website]({HOME}{s['id']}/) · [Suggest an offer]({suggest_url(s['title'])})",
             "",
         ]
         for sub, items in groups(data, s):
@@ -290,24 +240,16 @@ def render(data):
     myths = [
         f"- **{x['name']}**<br>Claim: {md(x['claim'])}<br>Reality: {md(x['why'])} "
         f"[Source: {domain(x['url'])}]({x['url']})"
-        for x in data["myths"]
+        for x in data["myths"][:3]
     ]
     out += [
         f"## {MYTHS}",
         "",
-        f"{MYTH_INTRO} Checked in {data['checked']}. [Read this on the website]({HOME}myths/) "
-        f"or see all {len(data['left_out'])} under [Left out, and why](#left-out-and-why).",
+        f"{MYTH_INTRO} Checked in {data['checked']}. "
+        f"[Read all {len(data['myths'])} on the website]({HOME}myths/).",
         "",
     ]
-    if len(myths) > 8:
-        out += (
-            myths[:8]
-            + ["", "<details>", f"<summary>Show {len(myths) - 8} more</summary>", ""]
-            + myths[8:]
-            + ["", "</details>", ""]
-        )
-    else:
-        out += myths + [""]
+    out += myths + [""]
     out += [
         "## Left out, and why",
         "",
@@ -358,6 +300,10 @@ def entry(data, p, i, titles):
         ("Card", p["card"]),
         ("Note", p["notes"]),
     ]
+    if p["last_verified"] == "unverified":
+        facts.append(("Link check", "Unverified"))
+    else:
+        facts.append(("Link checked", p["last_verified"]))
     dl = "".join(f"<div><dt>{k}</dt><dd>{e(v)}</dd></div>" for k, v in facts)
     src = "".join(f'<a href="{e(u)}">Source {n}</a>' for n, u in enumerate(p.get("sources", []), 2))
     report = f"{REPO}/issues/new?template=report.yml&amp;perk={quote(p['name'])}"
