@@ -8,7 +8,7 @@
 
 **[Search and filter all 204 entries on the website](https://mamun-abdu.github.io/student-perks-anywhere/)** · **[Suggest an offer](https://github.com/mamun-abdu/student-perks-anywhere/issues/new?template=suggest.yml&title=%5BAdd%5D%20)**
 
-[![entries: 204](https://img.shields.io/badge/entries-204-0e5c42?style=flat-square)](#contents) [![last checked: Dec 2026](https://img.shields.io/badge/last%20checked-Dec%202026-52605a?style=flat-square)](https://github.com/mamun-abdu/student-perks-anywhere/commits/main/data/perks.json) [![license: CC0-1.0](https://img.shields.io/badge/license-CC0--1.0-52605a?style=flat-square)](LICENSE)
+[![entries: 204](https://img.shields.io/badge/entries-204-0e5c42?style=flat-square)](#contents) [![last checked: 2 Jan 2027](https://img.shields.io/badge/last%20checked-2%20Jan%202027-52605a?style=flat-square)](https://github.com/mamun-abdu/student-perks-anywhere/commits/main/data/perks.json) [![license: CC0-1.0](https://img.shields.io/badge/license-CC0--1.0-52605a?style=flat-square)](LICENSE)
 
 <!-- summary:end -->
 
@@ -363,7 +363,7 @@ Open the tag line to see eligibility, claim instructions and notes. Each group l
 
 ## Student offers that don't work the way people say
 
-The claim is a paraphrase. The reality comes from the provider's own page. Checked in Dec 2026. [Read all 18 on the website](https://mamun-abdu.github.io/student-perks-anywhere/myths/).
+The claim is a paraphrase. The reality comes from the provider's own page. Checked in 2 Jan 2027. [Read all 18 on the website](https://mamun-abdu.github.io/student-perks-anywhere/myths/).
 
 - **Google AI Pro free student year**<br>Claim: Any student can get a free year of Google AI Pro.<br>Reality: The free 12-month trial is US only. Other countries get a paid bundle, and every offer needs a payment method. [Source: support.google.com](https://support.google.com/googleone/answer/17422238?hl=en)
 - **DigitalOcean student credit**<br>Claim: The GitHub Student Developer Pack includes \$200 of DigitalOcean credit.<br>Reality: DigitalOcean left the GitHub pack. The \$200 credit ended on 31 July 2026. [Source: github.com](https://github.com/orgs/community/discussions/201240)
@@ -371,7 +371,7 @@ The claim is a paraphrase. The reality comes from the provider's own page. Check
 
 ## Left out, and why
 
-Offers that other lists recommend but that have ended, are limited to a few countries, need a .edu email, or can't be claimed by individual students. Checked in Dec 2026.
+Offers that other lists recommend but that have ended, are limited to a few countries, need a .edu email, or can't be claimed by individual students. Checked in 2 Jan 2027.
 
 - [Airtable student plans](https://support.airtable.com/docs/nonprofit-and-educational-plans-faqs) - The free student plans are tied to a .edu email address.
 - [Alibaba Cloud for Students](https://www.alibabacloud.com/en/developer/students) - Student verification is closed to new users.

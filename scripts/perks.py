@@ -14,11 +14,22 @@ import sys
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from pathlib import Path
 from string import Template
 from urllib.parse import quote, urlencode, urlparse
 
 from validate import validate
+
+
+def checked_label(value):
+    """Show an ISO checked date as "2 Jan 2027"; leave any other text as it is."""
+    try:
+        d = date.fromisoformat(value)
+    except (TypeError, ValueError):
+        return value
+    return f"{d.day} {d:%b %Y}"
+
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "perks.json"
@@ -102,7 +113,10 @@ def summary(data):
         [
             badge("entries", str(n), "0e5c42", "#contents"),
             badge(
-                "last checked", data["checked"], "52605a", f"{REPO}/commits/main/data/perks.json"
+                "last checked",
+                checked_label(data["checked"]),
+                "52605a",
+                f"{REPO}/commits/main/data/perks.json",
             ),
             badge("license", "CC0-1.0", "52605a", "LICENSE"),
         ]
@@ -245,7 +259,7 @@ def render(data):
     out += [
         f"## {MYTHS}",
         "",
-        f"{MYTH_INTRO} Checked in {data['checked']}. "
+        f"{MYTH_INTRO} Checked in {checked_label(data['checked'])}. "
         f"[Read all {len(data['myths'])} on the website]({HOME}myths/).",
         "",
     ]
@@ -254,7 +268,7 @@ def render(data):
         "## Left out, and why",
         "",
         f"Offers that other lists recommend but that have ended, are limited to a few countries, "
-        f"need a .edu email, or can't be claimed by individual students. Checked in {data['checked']}.",
+        f"need a .edu email, or can't be claimed by individual students. Checked in {checked_label(data['checked'])}.",
         "",
     ]
     out += [f"- [{x['name']}]({x['url']}) - {md(x['why'])}" for x in data["left_out"]]
@@ -385,7 +399,7 @@ def site():
         home=HOME,
         repo=REPO,
         total=len(perks),
-        checked=e(data["checked"]),
+        checked=e(checked_label(data["checked"])),
         leftcount=len(data["left_out"]),
         mythcount=len(data["myths"]),
     )
