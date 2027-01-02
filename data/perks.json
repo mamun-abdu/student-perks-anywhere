@@ -3628,6 +3628,27 @@
       "status": "official"
     },
     {
+      "id": "justmac",
+      "section": "dev",
+      "sub": "cloud",
+      "name": "JustMac.app",
+      "url": "https://justmac.app/en/mac-for-students",
+      "get": "10% off one payment for a real Mac you rent by the day or week and use in the browser, to build and upload iOS apps with Xcode.",
+      "who": "Anyone 18+ who is learning to code: in college, at a bootcamp or on their own. Country limits: not stated",
+      "proof": "None: no .edu email or student ID needed",
+      "proof_types": [
+        "none"
+      ],
+      "card": "Yes, to pay for the rental",
+      "card_required": "yes",
+      "difficulty": "easy",
+      "price": "discount",
+      "value": "Not stated",
+      "claim": "Enter the code STUDENT10 when you pay for a day or week of Mac rental.",
+      "notes": "The code covers one payment; auto-renewal is on by default and renews at the full price.",
+      "status": "official"
+    },
+    {
       "id": "codecov",
       "section": "dev",
       "sub": "ops",
