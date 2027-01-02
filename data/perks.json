@@ -4620,6 +4620,27 @@
       "notes": "Apple asks you to reverify your student status.",
       "status": "official",
       "featured": 5
+    },
+    {
+      "id": "omi-plus",
+      "section": "ai",
+      "sub": "aitools",
+      "name": "Omi Plus",
+      "url": "https://builditomi.com/students",
+      "get": "Six months of four AI products: Omi CLI, Omi Work, Omi Done and Omi TeamUp.",
+      "who": "Students with a school, college or university email, worldwide",
+      "proof": "School, college or university email",
+      "proof_types": [
+        "email"
+      ],
+      "card": "No card",
+      "card_required": "no",
+      "difficulty": "easy",
+      "price": "free",
+      "value": "Not stated",
+      "claim": "Sign up with your school email on the student page.",
+      "notes": "Nothing renews when the six months end.",
+      "status": "official"
     }
   ],
   "left_out": [
